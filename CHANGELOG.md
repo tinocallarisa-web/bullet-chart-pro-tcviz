@@ -18,6 +18,10 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
 - **Small multiples title font.** *Small multiples → Title font*; until you choose one, titles use the label font
   (and the style's font), as before.
 
+### Fixed (also)
+- **Small multiples: the reference line label covered the first bar** of every panel. Each panel now keeps a thin
+  strip under its title for the labels, as the single chart does.
+
 ### Changed
 - **Report theme takes the colours of your report theme.** The bar is the theme's first data colour, the target
   the text colour, the forecast its second colour, the variance its good and bad colours, and the bands go from the

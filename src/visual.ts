@@ -1621,6 +1621,9 @@ export class BulletChartPro implements IVisual {
         const s      = this.settings;
         const titleH = s.trellisShowTitle ? Math.max(TRELLIS_TITLE_H, Math.ceil(s.trellisTitleSize * 2)) : 0;
         const GAP    = s.trellisGap;
+        // Franja para las etiquetas de las líneas de referencia bajo el título de cada panel (horizontal): antes se
+        // pintaban encima de la primera barra y no se leían (Tino, 01-12-2026).
+        const refH   = s.orientation !== "vertical" && (s.refLine1Show || s.refLine2Show) ? this.axisFs() + 8 : 0;
 
         // Reserve space for legend before computing panel heights
         const legendH    = s.showLegend ? this.legendH() : 0;
@@ -1639,7 +1642,7 @@ export class BulletChartPro implements IVisual {
         const fitH       = Math.floor((availH - GAP * (nRows + 1)) / nRows);
         // Las filas se encogen hasta 16 px para que los paneles quepan en el visual (antes, 28 px fijos: los paneles
         // se salían, salían barras de desplazamiento y la leyenda quedaba fuera de la vista).
-        const targetRowH  = s.rowHeightMode === "fixed" ? s.rowHeight : Math.max(16, Math.floor((fitH - titleH - 4) / maxRows));
+        const targetRowH  = s.rowHeightMode === "fixed" ? s.rowHeight : Math.max(16, Math.floor((fitH - titleH - refH - 4) / maxRows));
         const allData     = panels.flatMap(p => p.data);
         const autoRightW  = this.estimateRightW(allData, s, s.fontSize);
         const L           = this.hLayout(s, panelW, targetRowH, autoRightW, 16);
@@ -1647,9 +1650,9 @@ export class BulletChartPro implements IVisual {
         // Cada panel mide al menos lo que ocupan sus filas (rowH nunca baja de 28). Antes el alto
         // salía solo del reparto del viewport y las filas se dibujaban encima del panel siguiente
         // y de la leyenda. Si no caben, el SVG crece y el contenedor hace scroll.
-        const minPanelH  = s.orientation === "vertical" ? titleH + 120 : titleH + maxRows * L.rowH + 4;
+        const minPanelH  = s.orientation === "vertical" ? titleH + 120 : titleH + refH + maxRows * L.rowH + 4;
         const panelH     = Math.max(fitH, minPanelH);
-        const contentH   = Math.max(20, panelH - titleH);
+        const contentH   = Math.max(20, panelH - titleH - refH);
         const allow      = this.canInteract();
         const { min: gRMin, max: gRMax } = this.calcRange(allData);
         const globalDomainMin = Math.min(0, gRMin);
@@ -1705,7 +1708,7 @@ export class BulletChartPro implements IVisual {
             }
 
             const panelG = this.mkEl("g");
-            panelG.setAttribute("transform", `translate(${px},${py + titleH})`);
+            panelG.setAttribute("transform", `translate(${px},${py + titleH + refH})`);
             this.rootSvg.appendChild(panelG);
 
             if (s.orientation === "vertical") {
@@ -1728,8 +1731,8 @@ export class BulletChartPro implements IVisual {
                 if (s.refLine1Show || s.refLine2Show) {
                     this.renderRefLinesH(
                         px + L.labelW, L.chartW,
-                        py + titleH, py + titleH + panel.data.length * L.rowH,
-                        pTotalDomain, pDomainMin, panel.data[0]?.formatActual, false);
+                        py + titleH + refH, py + titleH + refH + panel.data.length * L.rowH,
+                        pTotalDomain, pDomainMin, panel.data[0]?.formatActual, true);
                 }
             }
         });
