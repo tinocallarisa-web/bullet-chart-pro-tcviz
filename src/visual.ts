@@ -135,7 +135,7 @@ const LEGACY_TEMPLATES: Record<string, { style: string; keep: Record<string, Rec
     minimal:  { style: "clean",     keep: { layout: { showAxis: false } } },
     contrast: { style: "boardroom", keep: {} },
     soft:     { style: "clean",     keep: {} },
-    compact:  { style: "clean",     keep: { labels: { fontSize: 9 }, legend: { fontSize: 8 } } },
+    compact:  { style: "clean",     keep: { labels: { fontSize: 6.75 }, legend: { fontSize: 6 } } },   // pt: los 9 y 8 px de la 1.5
     ibcs:     { style: "signal",    keep: {} },
 };
 const PLAN_ID         = "bullet-chart-pro-tcviz";   // Plan ID: última parte del Service ID de Partner Center
@@ -533,6 +533,14 @@ export class BulletChartPro implements IVisual {
         s.legendFontSize   = Math.max(s.minTextSize, s.legendFontSize);
         s.trellisTitleSize = Math.max(s.minTextSize, s.trellisTitleSize);
 
+        // Fuente de los títulos de small multiples (1.6.1): sin elegir, la de las etiquetas (y la del estilo).
+        if (!s.trellisTitleFontFamily) s.trellisTitleFontFamily = s.fontFamily;
+        // "In the legend" con la leyenda apagada: las etiquetas no se verían en ningún sitio; se quedan en la línea.
+        if (s.refLabelPosition === "legend" && !s.showLegend) s.refLabelPosition = "line";
+        // Copia para el panel ANTES del alto contraste (el panel enseña los colores del autor, no los forzados) y de
+        // pasar los tamaños a px (el panel los muestra en pt).
+        this.settingsPanel = { ...s };
+
         // Alto contraste: el de Windows o forzado desde Accesibilidad ("On"). Manda sobre el estilo y los colores.
         this.settings = s;   // hc() lo lee
         const hc = this.hc();
@@ -548,11 +556,8 @@ export class BulletChartPro implements IVisual {
             s.trellisTitleColor = hc.fg;
             s.legendColor = hc.fg;
         }
-        // Tamaños del panel en pt, como los nativos (norma de la cartera, 27-11-2026). El panel lee esta copia en pt;
+        // Tamaños del panel en pt, como los nativos (norma de la cartera, 27-11-2026). El panel lee la copia en pt;
         // el dibujo, todo en px desde aquí, sin tocar cada sitio que mide o pinta texto.
-        // Fuente de los títulos de small multiples (1.6.1): sin elegir, la de las etiquetas (y la del estilo).
-        if (!s.trellisTitleFontFamily) s.trellisTitleFontFamily = s.fontFamily;
-        this.settingsPanel = { ...s };
         const k = this.escalaTexto;
         s.minTextSize      = ptToPx(s.minTextSize);
         s.fontSize         = Math.max(s.minTextSize, ptToPx(s.fontSize) * k);

@@ -46,7 +46,7 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
 - **Text sizes are in points, like the native visuals.** Labels, legend, small multiple titles and *Minimum text size*
   are read in pt (they were px), so the same number gives the same size as in any other visual of the report.
   Defaults: 9 pt for labels and legend, 10 pt for small multiple titles, 7 pt minimum. A size you set by hand looks a
-  third larger than before.
+  third larger than before. Reports saved with the 1.5 *Compact* template keep their small labels and legend.
 - The default font is the one Power BI uses (Segoe UI, with its web font in the service and on Mac).
 
 ## [1.6.0.0] — 2026-11

@@ -33,7 +33,7 @@ for anything the author has not set.
 **New options:** reference line width per line; *Label position* (on the line / in the legend); *Bold value*; small
 multiples *Title font*. All in `capabilities.json` and translated in the 12 languages.
 
-**Layout fixes:** horizontal scale headroom 3 % instead of 10 %; values column sized from the measured text; close
+**Layout fixes:** horizontal scale headroom 3 % instead of 10 % (vertical keeps 10 %); values column sized from the measured text; close
 reference labels no longer overlap; in small multiples the label strip sits under each panel title; the forecast
 marker follows the text size.
 

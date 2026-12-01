@@ -75,12 +75,12 @@
 | Colors | Actual (**fx**), target (**fx**), second target (Pro), forecast, positive / negative variance, three band colours, one colour per category |
 | Qualitative Bands | Show, band 1 and band 2 thresholds (% of the data maximum; rows with band measures use those) |
 | Variance | Show label, show %, green / red threshold |
-| Labels | Category, actual value, target value, font size and family |
+| Labels | Category, actual value, target value, bold value, font size and family |
 | Sort | Sort bars by (Data order, Actual, Target, Variance, Variance %, Category name), Descending |
 | Layout and axis | Row height (Fit to visual / Fixed), fixed row height, bar thickness % of row, category column width %, values panel width % (horizontal only), scale axis, gridlines, axis title and its text |
 | Legend | Show, top or bottom, font size, font family, text colour |
-| Reference Lines | Two lines: show, value, label, colour |
-| Small Multiples [Pro] | Enable, columns (0 = automatic), space between panels, synced scale, panel titles, title size, title colour, bold title, title alignment, panel background, panel border, border colour |
+| Reference Lines | Two lines: show, value, label, colour, width (0.5–6); label position (on the line / in the legend) |
+| Small Multiples [Pro] | Enable, columns (0 = automatic), space between panels, synced scale, panel titles, title size, title font, title colour, bold title, title alignment, panel background, panel border, border colour |
 | Accessibility | High contrast (Automatic / On), focus colour, focus width, minimum text size |
 
 ## Tips & best practices
@@ -94,11 +94,11 @@
   green above, for instance. The rule is evaluated per category; a colour you set by hand on a single
   category overrides the rule just for that one.
 - **Rule on the target:** *Colors → Target marker → fx* colours each target by a rule — for example a different colour for targets that were revised.
-- **Minimum text size:** *Accessibility → Minimum text size* (default 6) — raise it for projected or printed reports; no text of the visual is drawn smaller.
+- **Minimum text size:** *Accessibility → Minimum text size* (default 7 pt) — raise it for projected or printed reports; no text of the visual is drawn smaller.
 - **High contrast On:** *Accessibility → High contrast = On* draws black on white even without the Windows contrast theme — handy for printing or a projector.
 - **Variance threshold:** set it to 0 for a plain above/below target colour, or to a tolerance (e.g. -5) to only flag real misses.
 - **Bands** are a percentage of the largest value in the data, not of the target. Use them for "how good is this", and the target marker for "did we hit it".
-- **Reference lines** work well for a company-wide benchmark or last year's average; their labels sit above the rows, and in Small Multiples they appear in every panel.
+- **Reference lines** work well for a company-wide benchmark or last year's average; their labels sit above the rows, and in Small Multiples they appear in every panel — or set Label position = In the legend to list each line once and free the strip.
 - **Small Multiples:** use **Sync scale** on to compare magnitudes across panels, off to compare shapes within each panel. *Columns* = 0 lets the visual choose.
 - **Negative values** switch the scale to bipolar automatically, with a zero baseline.
 - **Thresholds that differ per row** (one KPI tolerates 5%, another 20%): use bands from measures (Pro) instead of the percentage bands.

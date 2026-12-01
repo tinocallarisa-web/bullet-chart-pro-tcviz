@@ -55,7 +55,7 @@
   <p><strong>Publisher:</strong> TCViz &nbsp;|&nbsp;
      <strong>Email:</strong> <a href="mailto:support@tcviz.com">support@tcviz.com</a> &nbsp;|&nbsp;
      <strong>Version:</strong> 1.6.1.0 &nbsp;|&nbsp;
-     <span class="muted">docs updated 19 Nov 2026</span></p>
+     <span class="muted">docs updated 1 Dec 2026</span></p>
 
   <nav>
     <a href="#quick-start">Quick start</a>
@@ -205,7 +205,7 @@
   <table>
     <thead><tr><th>Style</th><th>What it looks like</th></tr></thead>
     <tbody>
-      <tr><td>Report theme</td><td>The default. Colours and text follow the report theme; sets nothing of its own.</td></tr>
+      <tr><td>Report theme</td><td>The default. Takes its colours from the report theme: bar = first data colour, target = text colour, forecast = second colour, variance = the theme's good and bad colours, bands from the background towards the secondary text.</td></tr>
       <tr><td>Boardroom</td><td>Dark navy background, gold bar, light target, green and coral variance.</td></tr>
       <tr><td>Ledger</td><td>Cream paper, dark red bar, dark ink target, green and red variance, serif font.</td></tr>
       <tr><td>Editorial</td><td>White, red bar, black target, black and red variance, serif font.</td></tr>
@@ -218,7 +218,7 @@
   <h3>Reports saved with 1.5</h3>
   <p>The six 1.5 templates are no longer offered. A report saved with one of them opens with the closest
      style: <strong>Clean, Minimal, Soft and Compact → Report theme</strong> (Minimal keeps the scale axis off,
-     Compact keeps its 9 px labels and 8 px legend); <strong>Contrast → Boardroom</strong>;
+     Compact keeps its small labels and legend); <strong>Contrast → Boardroom</strong>;
      <strong>IBCS style → Signal</strong>. Reports saved with the former IBCS mode switch on and no template
      chosen open in the Signal style.</p>
 
@@ -251,12 +251,12 @@
 
   <h3>Colors</h3>
   <ul>
-    <li><strong>Actual bar</strong> [#2196F3] — with the <em>fx</em> button for conditional formatting; the rule is evaluated per category. Below it, one colour per category; a colour set on a category overrides the rule for that category.</li>
-    <li><strong>Target marker</strong> [#212121] — with the <em>fx</em> button <span class="badge new">1.6</span>; the rule is evaluated per category.</li>
-    <li><strong>Second target marker (Pro)</strong> [#6D6D6D]</li>
-    <li><strong>Forecast marker</strong> [#FF9800]</li>
-    <li><strong>Positive variance</strong> [#4CAF50] · <strong>Negative variance</strong> [#F44336]</li>
-    <li><strong>Band 1 (worst)</strong> [#E0E0E0] · <strong>Band 2 (mid)</strong> [#C8C8C8] · <strong>Band 3 (best)</strong> [#B0B0B0]</li>
+    <li><strong>Actual bar</strong> [theme's first data colour] — with the <em>fx</em> button for conditional formatting; the rule is evaluated per category. Below it, one colour per category; a colour set on a category overrides the rule for that category.</li>
+    <li><strong>Target marker</strong> [theme text colour] — with the <em>fx</em> button <span class="badge new">1.6</span>; the rule is evaluated per category.</li>
+    <li><strong>Second target marker (Pro)</strong> [theme secondary text]</li>
+    <li><strong>Forecast marker</strong> [theme's second colour]</li>
+    <li><strong>Positive variance</strong> · <strong>Negative variance</strong> [theme good / bad]</li>
+    <li><strong>Band 1 (worst)</strong> · <strong>Band 2 (mid)</strong> · <strong>Band 3 (best)</strong> [from the background towards the secondary text]</li>
   </ul>
   <p class="muted">A fixed colour chosen next to <em>fx</em> is stored once for the whole visual. A style
      fills these colours only while you have not set them yourself.</p>
@@ -353,7 +353,7 @@
        contrast always wins over the style.</p>
   </div>
   <div class="card">
-    <p><strong>Minimum text size.</strong> Format → Accessibility → <em>Minimum text size</em> [6]: no
+    <p><strong>Minimum text size.</strong> Format → Accessibility → <em>Minimum text size</em> [7 pt]: no
        text of the visual — labels, legend, axis, reference-line labels, panel titles — is drawn smaller,
        even in small tiles. Raise it for projected or printed reports.</p>
   </div>
@@ -466,7 +466,7 @@ Sales LY = CALCULATE ( [Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )</code></pr
     <summary>Where are Clean, Minimal, Contrast, Soft and Compact?</summary>
     <p>The six 1.5 templates were replaced in 1.6 by the seven collection styles shared with the other
        TCViz visuals. A report saved with one of them opens with the closest style: Clean, Minimal, Soft
-       and Compact → Report theme (Minimal keeps the scale axis off, Compact its 9 px labels and 8 px
+       and Compact → Report theme (Minimal keeps the scale axis off, Compact its small labels and
        legend), Contrast → Boardroom, IBCS style → Signal. Nothing to do on your side.</p>
   </details>
 
@@ -611,7 +611,7 @@ Band maximum = SUM ( T[Target] ) * 1.2</code></pre>
     <summary>How do I use small multiples? <span class="badge">Pro</span></summary>
     <p>Drag a field into <em>Small Multiples By</em>: the chart splits into one panel per value. In
        Format → Small Multiples set the columns (0 = automatic; fewer are used if the visual is too
-       narrow), the space between panels, whether the scale is shared, the title size, colour, bold and
+       narrow), the space between panels, whether the scale is shared, the title size, font, colour, bold and
        alignment, and the panel background and border. The rows shrink down to 16 px so the panels fit
        inside the visual, and the legend stays visible.</p>
   </details>
@@ -646,9 +646,10 @@ Band maximum = SUM ( T[Target] ) * 1.2</code></pre>
 
   <details>
     <summary>How do I add reference lines?</summary>
-    <p>Format → Reference Lines → turn on Line 1 or Line 2 and set the value, label and colour. The
+    <p>Format → Reference Lines → turn on Line 1 or Line 2 and set the value, label, colour and width. The
        labels sit in a strip above the rows; near the right edge a label moves to the left of its line.
-       In small multiples the lines appear inside every panel.</p>
+       In small multiples the lines appear inside every panel. With <em>Label position: In the legend</em>
+       each line is listed once in the legend instead, and the strip disappears.</p>
   </details>
 
   <h3>Interaction</h3>
@@ -707,7 +708,7 @@ Band maximum = SUM ( T[Target] ) * 1.2</code></pre>
 
   <details>
     <summary>Some text is too small to read</summary>
-    <p>Format → Accessibility → <em>Minimum text size</em> (default 6): no text of the visual — labels,
+    <p>Format → Accessibility → <em>Minimum text size</em> (default 7 pt, range 6–24): no text of the visual — labels,
        legend, axis, reference-line labels, panel titles — is drawn smaller than this, even when the tile
        is small. Raise it to 9 or 10 for projected or printed reports.</p>
   </details>

@@ -13,8 +13,8 @@
 
 3. EMPAQUETAR EL VISUAL
    ─────────────────────────────────────────────
-   > npm run package
-   Genera:  dist/bulletChartProTCViz.pbiviz
+   > node build-test.js   (pruebas; nunca npm run package a pelo)
+   Producción solo con confirmación, tras utillaje/auditar-envio.py
 
 4. ANTES DE EMPAQUETAR — verificar siempre:
    [ ] pbiviz.json   → "version": "X.X.X.X" actualizada
@@ -35,13 +35,13 @@
 
 7. PARTNER CENTER — campos críticos
    ─────────────────────────────────────────────
-   Plan ID:     bullet-chart-pro-tcviz
+   Plan ID:     bullet-chart-pro (a la venta); el visual acepta también bullet-chart-pro-tcviz (desde 1.6.1)
    Visual GUID: bulletChartProTCViz20260001  (en pbiviz.json)
-   Notas cert.: copiar de CERTIFICATION_NOTES.txt (se borran en cada reenvío)
+   Notas cert.: copiar de docs/CERTIFICATION-NOTES-SHORT.txt (se borran en cada reenvío)
 
 8. ICON requerido
    ─────────────────────────────────────────────
-   Crear  assets/icon.png  de 20×20 px
+   Crear  assets/icon.png  de 36×36 px
    (Sin icono → pbiviz package fallará)
 
 ══════════════════════════════════════════════════════════════
@@ -50,7 +50,7 @@
 
   bullet-chart-pro-tcviz/
   ├── assets/
-  │   └── icon.png              ← CREAR: 20×20 px
+  │   └── icon.png              ← CREAR: 36×36 px
   ├── docs/
   │   ├── privacy.html          ← GitHub Pages
   │   ├── terms.html
@@ -64,5 +64,5 @@
   ├── pbiviz.json               ← Metadata del visual
   ├── package.json              ← Dependencias npm
   ├── tsconfig.json             ← Config TypeScript
-  ├── CERTIFICATION_NOTES.txt   ← Copiar en Partner Center
+  ├── docs/CERTIFICATION-NOTES-SHORT.txt ← Copiar en Partner Center
   └── README_SETUP.txt          ← Este archivo
