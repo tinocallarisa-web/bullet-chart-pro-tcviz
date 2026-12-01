@@ -1,4 +1,15 @@
-# Bullet Chart Pro — Tips & Hints (v1.6.0.0)
+# Bullet Chart Pro — Tips & Hints (v1.6.1.0)
+
+## New in 1.6.1.0
+
+- **Buying Pro** — now turns Pro on with either plan of the offer.
+- **Report theme follows your theme** — the bar takes the theme's first colour, the target its text colour, the forecast its second colour, the variance its good and bad colours; bands go from the background towards the secondary text.
+- **Text in points** — Font size, legend size, panel title size and Minimum text size work like in the native visuals (9 / 9 / 10 / 7 pt by default). Below about 760 × 440 all text shrinks with the visual, never below Minimum text size.
+- **Reference lines** — Line width (0.5–6), and Label position: on the line or in the legend (one entry per line, no strip above the rows).
+- **Bold value and title font** — Labels → Bold value (on by default); Small multiples → Title font (default: the label font).
+- **Tidier layout** — less space between bars and values, a forecast marker the size of the variance arrows, close reference labels that move apart.
+
+**Updating from 1.6.0:** sizes are now points — a size you set by hand looks a third larger; lower it (e.g. 12 → 9). With Report theme the bar takes your theme's first colour.
 
 ## New in 1.6.0.0
 

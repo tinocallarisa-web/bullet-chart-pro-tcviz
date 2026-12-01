@@ -54,7 +54,7 @@
   <h1>Support — Bullet Chart Pro</h1>
   <p><strong>Publisher:</strong> TCViz &nbsp;|&nbsp;
      <strong>Email:</strong> <a href="mailto:support@tcviz.com">support@tcviz.com</a> &nbsp;|&nbsp;
-     <strong>Version:</strong> 1.6.0.0 &nbsp;|&nbsp;
+     <strong>Version:</strong> 1.6.1.0 &nbsp;|&nbsp;
      <span class="muted">docs updated 19 Nov 2026</span></p>
 
   <nav>
@@ -95,8 +95,18 @@
   </div>
 
   <!-- WHAT'S NEW -->
-  <h2 id="whats-new">What's new in 1.6.0.0</h2>
+  <h2 id="whats-new">What's new in 1.6.1.0</h2>
   <div class="card">
+    <ul>
+      <li><strong>Buying Pro turns Pro on</strong> with either plan of the offer.</li>
+      <li><strong>Report theme follows your report theme</strong>: bar, target, forecast, variance colours and bands.</li>
+      <li><strong>Text in points</strong>, like the native visuals (labels and legend 9 pt, panel titles 10 pt, minimum 7 pt), and <strong>text that shrinks with the visual</strong> below about 760 × 440.</li>
+      <li><strong>Reference lines</strong> — line width, and <em>Label position</em>: on the line or in the legend.</li>
+      <li><strong>Bold value</strong> switch and <strong>small multiples title font</strong>.</li>
+      <li>Less space between bars and values; the forecast marker follows the text size; labels of close reference lines no longer overlap; in small multiples the label no longer covers the first bar.</li>
+    </ul>
+    <p class="muted"><strong>Updating from 1.6.0:</strong> font sizes are now points: a size you set by hand looks a third larger — lower it (e.g. 12 → 9). With Report theme the bar takes your theme's first colour.</p>
+    <p class="muted"><strong>1.6.0.0 added:</strong></p>
     <ul>
       <li><strong>Seven collection styles</strong> — Report theme (default), Boardroom, Ledger, Editorial, Signal, Aurora and Terrace: the same styles as the other TCViz visuals, all free. They replace the 1.5 templates; saved reports open with the closest style.</li>
       <li><strong>Sort</strong> — by actual, target, variance, variance % or category name, ascending or descending. Free.</li>
@@ -266,8 +276,8 @@
 
   <h3>Labels</h3>
   <ul>
-    <li><strong>Show category</strong> [On] · <strong>Show actual value</strong> [On] · <strong>Show target value</strong> [Off]</li>
-    <li><strong>Font size</strong> [11] · <strong>Font family</strong> [Segoe UI]</li>
+    <li><strong>Show category</strong> [On] · <strong>Show actual value</strong> [On] · <strong>Show target value</strong> [Off] · <strong>Bold value</strong> [On]</li>
+    <li><strong>Font size</strong> [9 pt] · <strong>Font family</strong> [Segoe UI]</li>
   </ul>
 
   <h3>Sort <span class="badge new">1.6</span> <span class="badge free">Free</span></h3>
@@ -291,17 +301,18 @@
   <h3>Legend</h3>
   <ul>
     <li><strong>Show legend</strong> [On] · <strong>Position</strong> [Bottom] — Top or Bottom.</li>
-    <li><strong>Font size</strong> [10] · <strong>Font family</strong> [Segoe UI] · <strong>Text color</strong> [#333333]</li>
+    <li><strong>Font size</strong> [9 pt] · <strong>Font family</strong> [Segoe UI] · <strong>Text color</strong> [#333333]</li>
   </ul>
   <p class="muted">The legend names each item after your measure (e.g. “Sales 2026”, “Budget”).</p>
 
   <h3>Reference Lines</h3>
   <ul>
-    <li>Two lines, each with <strong>Show</strong> [Off], <strong>Value</strong> [0], <strong>Label</strong> [empty] and <strong>Color</strong> [Line 1 #E53935, Line 2 #FB8C00].</li>
+    <li>Two lines, each with <strong>Show</strong> [Off], <strong>Value</strong> [0], <strong>Label</strong> [empty], <strong>Color</strong> [Line 1 #E53935, Line 2 #FB8C00] and <strong>Width</strong> [1.5] (0.5–6; the dashes grow with it).</li>
+    <li><strong>Label position</strong> [On the line] — <em>On the line</em> or <em>In the legend</em> (dashed swatch with the label, or the value).</li>
   </ul>
-  <p class="muted">The labels sit in their own strip above the rows; near the right edge a label goes
-     to the left of its line; their size follows the axis text. In small multiples the lines and
-     labels appear inside every panel.</p>
+  <p class="muted">On the line, the labels sit in their own strip above the rows (in small multiples, under each panel
+     title); near the right edge a label goes to the left of its line, and two close labels move apart; their size
+     follows the axis text. In the legend, the strip disappears and each line is listed once.</p>
 
   <h3>Small Multiples [Pro] <span class="badge new">1.6</span></h3>
   <ul>
@@ -309,7 +320,7 @@
     <li><strong>Columns</strong> [2] — 0 = automatic. Reduced when the visual is too narrow for that many panels.</li>
     <li><strong>Space between panels</strong> [10]</li>
     <li><strong>Sync scale across panels</strong> [On] — on to compare magnitudes, off to compare shapes within each panel.</li>
-    <li><strong>Show panel titles</strong> [On] · <strong>Title size</strong> [12] · <strong>Panel title color</strong> [#333333] · <strong>Bold title</strong> [On] · <strong>Title alignment</strong> [Center] — Left or Center.</li>
+    <li><strong>Show panel titles</strong> [On] · <strong>Title size</strong> [10 pt] · <strong>Title font</strong> [the label font] · <strong>Panel title color</strong> [#333333] · <strong>Bold title</strong> [On] · <strong>Title alignment</strong> [Center] — Left or Center.</li>
     <li><strong>Panel background color</strong> [#FAFAFA] · <strong>Panel border</strong> [On] · <strong>Panel border color</strong> [#E0E0E0]</li>
   </ul>
   <p class="muted">These are the nine common small-multiple options of the TCViz collection; the
@@ -319,7 +330,7 @@
   <ul>
     <li><strong>High contrast</strong> [Automatic] — <em>Automatic</em> follows the Windows contrast theme; <em>On</em> draws black on white, also without the Windows theme.</li>
     <li><strong>Focus color</strong> [#1A73E8] · <strong>Focus width</strong> [2] — the ring that shows the bar with keyboard focus.</li>
-    <li><strong>Minimum text size</strong> [6] — no text of the visual is drawn smaller: labels, legend, axis, reference-line labels and panel titles.</li>
+    <li><strong>Minimum text size</strong> [7 pt] (6–24) — no text of the visual is drawn smaller: labels, legend, axis, reference-line labels and panel titles, also when the visual is small.</li>
   </ul>
 
   <!-- ACCESSIBILITY -->
@@ -746,14 +757,14 @@ Band maximum = SUM ( T[Target] ) * 1.2</code></pre>
        person — the developer of the visual, not a bot.</p>
     <p>Bug reports are also welcome on
        <a href="https://github.com/tinocallarisa-web/bullet-chart-pro-tcviz/issues">GitHub Issues</a>.
-       Please include the visual version (1.6.0.0), Power BI Desktop or service, and a screenshot.</p>
+       Please include the visual version (1.6.1.0), Power BI Desktop or service, and a screenshot.</p>
     <p>Full version history: <a href="https://github.com/tinocallarisa-web/bullet-chart-pro-tcviz/blob/main/CHANGELOG.md">Changelog</a>.</p>
   </div>
 
 </div>
 
   <footer>
-    Bullet Chart Pro 1.6.0.0 by TCViz &nbsp;|&nbsp;
+    Bullet Chart Pro 1.6.1.0 by TCViz &nbsp;|&nbsp;
     <a href="https://tcviz.com/product/bullet-chart-pro/">tcviz.com</a> &nbsp;|&nbsp;
     <a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
     <a href="terms.html">Terms of Use</a>

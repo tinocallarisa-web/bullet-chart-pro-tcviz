@@ -1,4 +1,9 @@
-# AppSource listing copy — Bullet Chart Pro v1.6.0.0
+# AppSource listing copy — Bullet Chart Pro v1.6.1.0
+
+**1.6.1.0 does not change the description**: Pro activation with both plans, Report theme colours, sizes in pt, reference
+line width and label position, Bold value, title font and layout fixes. Only the certification notes are pasted
+again. The 1.6.0.0 notes below still apply.
+
 
 Copy ready to paste into Partner Center, English only. **The marketplace description is the
 documentation most people read** — update it on every release.

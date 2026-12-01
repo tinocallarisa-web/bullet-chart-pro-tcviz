@@ -8,12 +8,34 @@
 | | |
 |---|---|
 | Visual | Bullet Chart Pro |
-| Version | 1.6.0.0 |
+| Version | 1.6.1.0 |
 | GUID | `bulletChartProTCViz20260001` |
-| Plan ID | `bullet-chart-pro-tcviz` |
+| Plan ID | `bullet-chart-pro` (on sale) or `bullet-chart-pro-tcviz` — both accepted since 1.6.1.0 |
 | Repository | https://github.com/tinocallarisa-web/bullet-chart-pro-tcviz — branch `certification` |
 | Pages | https://tinocallarisa-web.github.io/bullet-chart-pro-tcviz/support.html (privacy.html, terms.html) |
 | Video | https://www.youtube.com/watch?v=PdmOWIAKYho |
+
+## What changed in 1.6.1.0
+
+No change to privileges, data access or the Free/Pro split.
+
+**Licence.** Pro is granted for either plan of the offer: the Service ID ends with `.bullet-chart-pro-tcviz` or
+`.bullet-chart-pro`. Until 1.6.0.0 only the first was accepted while the offer sold the second, so a buyer stayed on
+the free tier.
+
+**Typography.** Panel sizes are points, converted with `ptToPx` once in `parseSettings` (the format pane reads a copy in
+points); Power BI's font stack; below about 760 × 440 every text scales with the visual (0.6–1), never below *Minimum
+text size*, which is now the only floor (no fixed 8/9 px).
+
+**Report theme** takes the colours of the report theme (`colorPalette.getColor`, `foreground`, `positive`/`negative`)
+for anything the author has not set.
+
+**New options:** reference line width per line; *Label position* (on the line / in the legend); *Bold value*; small
+multiples *Title font*. All in `capabilities.json` and translated in the 12 languages.
+
+**Layout fixes:** horizontal scale headroom 3 % instead of 10 %; values column sized from the measured text; close
+reference labels no longer overlap; in small multiples the label strip sits under each panel title; the forecast
+marker follows the text size.
 
 ## What changed in 1.6.0.0
 
@@ -160,7 +182,7 @@ visual width.
 `IVisualLicenseManager` only, four methods: `getAvailableServicePlans`, `notifyFeatureBlocked`,
 `notifyLicenseRequired`, `clearLicenseNotification`. Pro is granted when a returned plan's
 `spIdentifier` — the full Service ID, `publisher.offer.plan` — ends in
-`.bullet-chart-pro-tcviz` and its state is `Active` (1) or `Warning` (2); Warning is the
+`.bullet-chart-pro-tcviz` or `.bullet-chart-pro` and its state is `Active` (1) or `Warning` (2); Warning is the
 payment grace period, where the customer has paid and keeps Pro.
 
 Resolution is asynchronous and never on the render path. Any failure leaves the visual on

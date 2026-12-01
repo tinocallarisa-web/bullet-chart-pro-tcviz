@@ -1,19 +1,19 @@
-Bullet Chart Pro 1.6.0.0 - GUID bulletChartProTCViz20260001
+Bullet Chart Pro 1.6.1.0 - GUID bulletChartProTCViz20260001
 
 SOURCE CODE
 github.com/tinocallarisa-web/bullet-chart-pro-tcviz, branch "certification". Public, no
 credentials.
 
-NEW IN 1.6.0.0
-Style templates are now the 7 TCViz collection styles (saved 1.5 templates map to them); IBCS
-Mode switch removed. fx on Actual bar and Target marker (altConstantSelector null). New cards:
-Sort, Accessibility (high contrast On/Automatic, focus colour/width, minimum text size).
-Layout and axis: row height, bar thickness, gridlines, axis title. Small multiples: 9 common
-options. Common Pro preview watermark.
+NEW IN 1.6.1.0 (no change to privileges or the Free/Pro split)
+Licence: Pro for either plan of the offer (bullet-chart-pro-tcviz or bullet-chart-pro).
+Report theme takes the theme's colours. Sizes in pt (ptToPx), Power BI font stack, text
+scales with the visual (0.6-1, floor = Minimum text size). New: reference line width and
+label position (line/legend), Bold value, small multiples title font. Layout fixes.
+1.6.0.0 added: 7 collection styles, sort, accessibility card, fx on target, layout options.
 
 TESTING THE PREMIUM FEATURES - NO KEY NEEDED
-Pro comes from the AppSource plan via IVisualLicenseManager; no activation key. Plan
-"bullet-chart-pro-tcviz". In EDIT mode without a licence each Pro feature is drawn WORKING
+Pro comes from the AppSource plan via IVisualLicenseManager; no activation key. Plans
+"bullet-chart-pro" or "bullet-chart-pro-tcviz". In EDIT mode without a licence each Pro feature is drawn WORKING
 under a "Pro preview" watermark that names it, and Power BI shows its licence notice. Reading
 view, Publish to Web, embed and export show the free result, no watermark.
 
@@ -21,7 +21,8 @@ WHAT TO CHECK
 1. Empty visual: start screen. Category + Actual + Target: bars, target, variance, bands.
 Edit mode: setup guide on top; close with X.
 2. Format > Style template: pick Boardroom (dark), then Report theme.
-3. Sort > Variance %; Accessibility > High contrast On, Minimum text size 10.
+3. Sort > Variance %; Accessibility > High contrast On, Minimum text size 10. Reference
+lines: Line 1 on, Width 3, Label position In the legend.
 4. Colors > fx on Actual bar and on Target marker.
 5. Pro without licence: Second target, Band 1 limit, Forecast, Small Multiples By or
 Vertical: watermark + banner. With the plan: no watermark.
