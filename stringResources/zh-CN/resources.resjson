@@ -172,5 +172,7 @@
   "Enum_rowHeight_auto": "适应视觉对象",
   "Enum_rowHeight_fixed": "固定",
   "Visual_Layout_RowHeight": "固定行高 (px)",
-  "Visual_Layout_BarHeightPct": "条形粗细占行的 % (10-90)"
+  "Visual_Layout_BarHeightPct": "条形粗细占行的 % (10-90)",
+  "Visual_ReferenceLines_RefLine1Width": "线 1 – 粗细",
+  "Visual_ReferenceLines_RefLine2Width": "线 2 – 粗细"
 }

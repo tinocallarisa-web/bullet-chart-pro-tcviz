@@ -497,10 +497,12 @@ export class BulletChartPro implements IVisual {
             refLine1Value:      num( "referenceLines","refLine1Value", d.refLine1Value),
             refLine1Label:      str( "referenceLines","refLine1Label", d.refLine1Label),
             refLine1Color:      col( "referenceLines","refLine1Color", d.refLine1Color),
+            refLine1Width:      Math.min(6, Math.max(0.5, num("referenceLines","refLine1Width", d.refLine1Width))),
             refLine2Show:       bool("referenceLines","refLine2Show",  d.refLine2Show),
             refLine2Value:      num( "referenceLines","refLine2Value", d.refLine2Value),
             refLine2Label:      str( "referenceLines","refLine2Label", d.refLine2Label),
             refLine2Color:      col( "referenceLines","refLine2Color", d.refLine2Color),
+            refLine2Width:      Math.min(6, Math.max(0.5, num("referenceLines","refLine2Width", d.refLine2Width))),
             trellisEnabled:     bool("trellis","enabled",             d.trellisEnabled),
             trellisColumns:     Math.max(0, Math.round(num("trellis","columns", d.trellisColumns))),   // 0 = automático
             trellisSyncScale:   bool("trellis","syncScale",           d.trellisSyncScale),
@@ -2179,8 +2181,8 @@ export class BulletChartPro implements IVisual {
         const fs  = this.axisFs();
         const xOf = (v: number) => labelW + ((v - domainMin) / totalDomain) * chartW;
         const lines = [
-            { show: s.refLine1Show, value: s.refLine1Value, label: s.refLine1Label, color: s.refLine1Color },
-            { show: s.refLine2Show, value: s.refLine2Value, label: s.refLine2Label, color: s.refLine2Color },
+            { show: s.refLine1Show, value: s.refLine1Value, label: s.refLine1Label, color: s.refLine1Color, width: s.refLine1Width },
+            { show: s.refLine2Show, value: s.refLine2Value, label: s.refLine2Label, color: s.refLine2Color, width: s.refLine2Width },
         ];
         lines.forEach(rl => {
             if (!rl.show) return;
@@ -2191,8 +2193,9 @@ export class BulletChartPro implements IVisual {
             ln.setAttribute("x1", String(x)); ln.setAttribute("x2", String(x));
             ln.setAttribute("y1", String(chartTop)); ln.setAttribute("y2", String(chartBot));
             ln.setAttribute("stroke",           rl.color);
-            ln.setAttribute("stroke-width",     "1.5");
-            ln.setAttribute("stroke-dasharray", "5,3");
+            // Grosor del panel (1.6.1; antes fijo en 1,5); el trazo discontinuo crece con él para que se siga leyendo.
+            ln.setAttribute("stroke-width",     String(rl.width));
+            ln.setAttribute("stroke-dasharray", `${Math.round(rl.width * 3.4)},${Math.round(rl.width * 2)}`);
             ln.setAttribute("pointer-events",   "none");
             this.rootSvg.appendChild(ln);
 
@@ -2228,8 +2231,8 @@ export class BulletChartPro implements IVisual {
         // yOf maps value → y: lower values = lower y (higher on screen is higher value)
         const yOf = (v: number) => chartBot - ((v - domainMin) / totalDomain) * (chartBot - chartTop);
         const lines = [
-            { show: s.refLine1Show, value: s.refLine1Value, label: s.refLine1Label, color: s.refLine1Color },
-            { show: s.refLine2Show, value: s.refLine2Value, label: s.refLine2Label, color: s.refLine2Color },
+            { show: s.refLine1Show, value: s.refLine1Value, label: s.refLine1Label, color: s.refLine1Color, width: s.refLine1Width },
+            { show: s.refLine2Show, value: s.refLine2Value, label: s.refLine2Label, color: s.refLine2Color, width: s.refLine2Width },
         ];
         lines.forEach(rl => {
             if (!rl.show) return;
@@ -2240,8 +2243,9 @@ export class BulletChartPro implements IVisual {
             ln.setAttribute("x1", String(xLeft)); ln.setAttribute("x2", String(xRight));
             ln.setAttribute("y1", String(y));      ln.setAttribute("y2", String(y));
             ln.setAttribute("stroke",           rl.color);
-            ln.setAttribute("stroke-width",     "1.5");
-            ln.setAttribute("stroke-dasharray", "5,3");
+            // Grosor del panel (1.6.1; antes fijo en 1,5); el trazo discontinuo crece con él para que se siga leyendo.
+            ln.setAttribute("stroke-width",     String(rl.width));
+            ln.setAttribute("stroke-dasharray", `${Math.round(rl.width * 3.4)},${Math.round(rl.width * 2)}`);
             ln.setAttribute("pointer-events",   "none");
             this.rootSvg.appendChild(ln);
 

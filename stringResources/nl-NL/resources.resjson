@@ -172,5 +172,7 @@
   "Enum_rowHeight_auto": "Aanpassen aan visual",
   "Enum_rowHeight_fixed": "Vast",
   "Visual_Layout_RowHeight": "Vaste rijhoogte (px)",
-  "Visual_Layout_BarHeightPct": "Balkdikte % van de rij (10-90)"
+  "Visual_Layout_BarHeightPct": "Balkdikte % van de rij (10-90)",
+  "Visual_ReferenceLines_RefLine1Width": "Lijn 1 – Dikte",
+  "Visual_ReferenceLines_RefLine2Width": "Lijn 2 – Dikte"
 }

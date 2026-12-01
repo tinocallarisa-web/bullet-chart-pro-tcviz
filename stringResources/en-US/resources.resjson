@@ -172,5 +172,7 @@
   "Enum_rowHeight_auto": "Fit to visual",
   "Enum_rowHeight_fixed": "Fixed",
   "Visual_Layout_RowHeight": "Fixed row height (px)",
-  "Visual_Layout_BarHeightPct": "Bar thickness % of row (10-90)"
+  "Visual_Layout_BarHeightPct": "Bar thickness % of row (10-90)",
+  "Visual_ReferenceLines_RefLine1Width": "Line 1 – Width",
+  "Visual_ReferenceLines_RefLine2Width": "Line 2 – Width"
 }

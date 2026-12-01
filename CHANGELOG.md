@@ -12,6 +12,10 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
 - **Buying Pro did not turn Pro on.** The visual checked for the plan `bullet-chart-pro-tcviz` while the offer sold
   the plan `bullet-chart-pro`, so a buyer stayed on the free tier. Both plans now unlock Pro.
 
+### Added
+- **Reference line width.** *Reference lines → Line 1 / Line 2 — Width* (0.5–6, default 1.5); it was fixed at 1.5.
+  The dashes grow with the line so a thick line still reads as dashed.
+
 ### Changed
 - **Report theme takes the colours of your report theme.** The bar is the theme's first data colour, the target
   the text colour, the forecast its second colour, the variance its good and bad colours, and the bands go from the

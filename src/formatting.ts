@@ -127,10 +127,14 @@ export function buildFormattingCards(s: BulletSettings, cats: CategoryColor[]): 
         new NumUpDown({    name: "refLine1Value", displayName: "Line 1 — Value", displayNameKey: "Visual_ReferenceLines_RefLine1Value", value: s.refLine1Value }),
         new TextInput({    name: "refLine1Label", displayName: "Line 1 — Label", displayNameKey: "Visual_ReferenceLines_RefLine1Label", value: s.refLine1Label, placeholder: "" }),
         new ColorPicker({  name: "refLine1Color", displayName: "Line 1 — Color", displayNameKey: "Visual_ReferenceLines_RefLine1Color", value: col(s.refLine1Color) }),
+        new NumUpDown({    name: "refLine1Width", displayName: "Line 1 — Width", displayNameKey: "Visual_ReferenceLines_RefLine1Width", value: s.refLine1Width,
+            options: { minValue: { type: powerbi.visuals.ValidatorType.Min, value: 0.5 }, maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 6 } } }),
         new ToggleSwitch({ name: "refLine2Show",  displayName: "Line 2 — Show",  displayNameKey: "Visual_ReferenceLines_RefLine2Show",  value: s.refLine2Show }),
         new NumUpDown({    name: "refLine2Value", displayName: "Line 2 — Value", displayNameKey: "Visual_ReferenceLines_RefLine2Value", value: s.refLine2Value }),
         new TextInput({    name: "refLine2Label", displayName: "Line 2 — Label", displayNameKey: "Visual_ReferenceLines_RefLine2Label", value: s.refLine2Label, placeholder: "" }),
         new ColorPicker({  name: "refLine2Color", displayName: "Line 2 — Color", displayNameKey: "Visual_ReferenceLines_RefLine2Color", value: col(s.refLine2Color) }),
+        new NumUpDown({    name: "refLine2Width", displayName: "Line 2 — Width", displayNameKey: "Visual_ReferenceLines_RefLine2Width", value: s.refLine2Width,
+            options: { minValue: { type: powerbi.visuals.ValidatorType.Min, value: 0.5 }, maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 6 } } }),
     ]);
 
     // Visible también en Free: si no, nadie descubre que Pro existe. El nombre ya lleva "[Pro]".

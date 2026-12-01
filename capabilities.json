@@ -698,6 +698,13 @@
             }
           }
         },
+        "refLine1Width": {
+          "displayName": "Line 1 – Width",
+          "displayNameKey": "Visual_ReferenceLines_RefLine1Width",
+          "type": {
+            "numeric": true
+          }
+        },
         "refLine2Show": {
           "displayName": "Line 2 – Show",
           "displayNameKey": "Visual_ReferenceLines_RefLine2Show",
@@ -741,6 +748,13 @@
           "displayNameKey": "Visual_Trellis_Enabled",
           "type": {
             "bool": true
+          }
+        },
+        "refLine2Width": {
+          "displayName": "Line 2 – Width",
+          "displayNameKey": "Visual_ReferenceLines_RefLine2Width",
+          "type": {
+            "numeric": true
           }
         },
         "columns": {

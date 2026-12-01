@@ -64,10 +64,12 @@ export interface BulletSettings {
     refLine1Value:      number;
     refLine1Label:      string;
     refLine1Color:      string;
+    refLine1Width:      number;   // px
     refLine2Show:       boolean;
     refLine2Value:      number;
     refLine2Label:      string;
     refLine2Color:      string;
+    refLine2Width:      number;   // px
 
     // ── Trellis / Small Multiples (Pro) ───────────────────────────────
     trellisEnabled:     boolean;
@@ -145,10 +147,12 @@ export function getDefaultSettings(): BulletSettings {
         refLine1Value:      0,
         refLine1Label:      "",
         refLine1Color:      "#E53935",
+        refLine1Width:      1.5,
         refLine2Show:       false,
         refLine2Value:      0,
         refLine2Label:      "",
         refLine2Color:      "#FB8C00",
+        refLine2Width:      1.5,
 
         trellisEnabled:     true,    // con licencia, poner un campo en Small Multiples By ya divide
         trellisColumns:     2,
