@@ -116,6 +116,22 @@ WHAT'S NEW IN 1.6.1.0
 1.6.0.0 added seven collection styles, sort, an accessibility card and fx on the target.
 ```
 
+## Plan (01-12-2026, with 1.6.1.0)
+
+| Field | Value |
+|---|---|
+| New plan | ID `bullet-chart-pro-tcviz`, name **Bullet Pro**, $1.99/month or $19/year, same trial as the current plan. Prices per market: export, `utillaje/redondear_precios.py`, import |
+| When it is live | Stop sell on `bullet-chart-pro` (Bullet Chart Pro, $4.99 / $39.99). The code accepts both plans since 1.6.1.0 |
+| Plan description | see below (rich editor that drops bold: lines start with an emoji) |
+
+```
+⭐ Pro adds small multiples: one panel per region, channel or year, with the nine common options
+🎯 A second target and a year-end forecast marker on every bar
+📊 Qualitative bands from your own measures instead of fixed percentages
+↕️ Vertical orientation
+✅ Seven collection styles and everything in the free version
+```
+
 ## Images
 
 | Asset | File | Notes |
