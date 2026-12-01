@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "Ligne 1 – Épaisseur",
   "Visual_ReferenceLines_RefLine2Width": "Ligne 2 – Épaisseur",
   "Visual_Trellis_TitleFontFamily": "Police du titre",
-  "Visual_Labels_ValueBold": "Valeur en gras"
+  "Visual_Labels_ValueBold": "Valeur en gras",
+  "Visual_ReferenceLines_LabelPosition": "Position de l'étiquette",
+  "Enum_refLabel_line": "Sur la ligne",
+  "Enum_refLabel_legend": "Dans la légende"
 }

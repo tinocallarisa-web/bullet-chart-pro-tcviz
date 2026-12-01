@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "Line 1 – Width",
   "Visual_ReferenceLines_RefLine2Width": "Line 2 – Width",
   "Visual_Trellis_TitleFontFamily": "Title font",
-  "Visual_Labels_ValueBold": "Bold value"
+  "Visual_Labels_ValueBold": "Bold value",
+  "Visual_ReferenceLines_LabelPosition": "Label position",
+  "Enum_refLabel_line": "On the line",
+  "Enum_refLabel_legend": "In the legend"
 }

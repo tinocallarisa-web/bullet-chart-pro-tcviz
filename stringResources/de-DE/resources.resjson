@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "Linie 1 – Stärke",
   "Visual_ReferenceLines_RefLine2Width": "Linie 2 – Stärke",
   "Visual_Trellis_TitleFontFamily": "Titelschriftart",
-  "Visual_Labels_ValueBold": "Wert fett"
+  "Visual_Labels_ValueBold": "Wert fett",
+  "Visual_ReferenceLines_LabelPosition": "Beschriftungsposition",
+  "Enum_refLabel_line": "An der Linie",
+  "Enum_refLabel_legend": "In der Legende"
 }

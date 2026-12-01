@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "선 1 – 두께",
   "Visual_ReferenceLines_RefLine2Width": "선 2 – 두께",
   "Visual_Trellis_TitleFontFamily": "제목 글꼴",
-  "Visual_Labels_ValueBold": "값 굵게"
+  "Visual_Labels_ValueBold": "값 굵게",
+  "Visual_ReferenceLines_LabelPosition": "레이블 위치",
+  "Enum_refLabel_line": "선 위",
+  "Enum_refLabel_legend": "범례에"
 }

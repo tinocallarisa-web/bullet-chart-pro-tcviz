@@ -508,6 +508,7 @@ export class BulletChartPro implements IVisual {
             refLine2Label:      str( "referenceLines","refLine2Label", d.refLine2Label),
             refLine2Color:      col( "referenceLines","refLine2Color", d.refLine2Color),
             refLine2Width:      Math.min(6, Math.max(0.5, num("referenceLines","refLine2Width", d.refLine2Width))),
+            refLabelPosition:   str("referenceLines","refLabelPosition", d.refLabelPosition) === "legend" ? "legend" : "line",
             trellisEnabled:     bool("trellis","enabled",             d.trellisEnabled),
             trellisColumns:     Math.max(0, Math.round(num("trellis","columns", d.trellisColumns))),   // 0 = automático
             trellisSyncScale:   bool("trellis","syncScale",           d.trellisSyncScale),
@@ -1011,7 +1012,7 @@ export class BulletChartPro implements IVisual {
         const axisH   = s.showAxis   ? AXIS_H + this.axisTitleH() : 0;
         const isTop   = s.legendPosition === "top";
         // Franja propia para las etiquetas de las líneas de referencia (1.6): antes iban pegadas al borde superior.
-        const refH    = (s.refLine1Show || s.refLine2Show) ? this.axisFs() + 8 : 0;
+        const refH    = (s.refLine1Show || s.refLine2Show) && s.refLabelPosition !== "legend" ? this.axisFs() + 8 : 0;
         const chartY  = (isTop ? legendH : 0) + refH;
         const chartH  = vpH - legendH - axisH - refH;
         const { min: rMin, max: rMax } = this.calcRange(data);
@@ -1631,7 +1632,7 @@ export class BulletChartPro implements IVisual {
         const GAP    = s.trellisGap;
         // Franja para las etiquetas de las líneas de referencia bajo el título de cada panel (horizontal): antes se
         // pintaban encima de la primera barra y no se leían (Tino, 01-12-2026).
-        const refH   = s.orientation !== "vertical" && (s.refLine1Show || s.refLine2Show) ? this.axisFs() + 8 : 0;
+        const refH   = s.orientation !== "vertical" && (s.refLine1Show || s.refLine2Show) && s.refLabelPosition !== "legend" ? this.axisFs() + 8 : 0;
 
         // Reserve space for legend before computing panel heights
         const legendH    = s.showLegend ? this.legendH() : 0;
@@ -1756,10 +1757,10 @@ export class BulletChartPro implements IVisual {
     // Uses the same formula as renderHRow so the column fits without manual tuning.
     /** Ancho real de un texto (canvas fuera del DOM), con la fuente y el peso con que se dibuja. */
     private lienzo: CanvasRenderingContext2D | null = null;
-    private medir(texto: string, fs: number, peso = "400"): number {
+    private medir(texto: string, fs: number, peso = "400", familia?: string): number {
         if (!this.lienzo) this.lienzo = document.createElement("canvas").getContext("2d");
         if (!this.lienzo) return texto.length * fs * 0.62;
-        this.lienzo.font = `${peso} ${fs}px ${this.settings?.fontFamily ?? "sans-serif"}`;
+        this.lienzo.font = `${peso} ${fs}px ${familia ?? this.settings?.fontFamily ?? "sans-serif"}`;
         return this.lienzo.measureText(texto).width;
     }
 
@@ -1869,6 +1870,26 @@ export class BulletChartPro implements IVisual {
             return 14;
         }});
 
+        // Líneas de referencia en la leyenda (1.6.1, "Label position: In the legend"): trazo discontinuo con su color y
+        // su etiqueta, o el valor si no tiene. Van antes que previsión y bandas: si no cabe todo, se pierden aquellas.
+        if (s.refLabelPosition === "legend") {
+            const fmt = this.lastDataPoints[0]?.formatActual;
+            [[s.refLine1Show, s.refLine1Value, s.refLine1Label, s.refLine1Color, s.refLine1Width],
+             [s.refLine2Show, s.refLine2Value, s.refLine2Label, s.refLine2Color, s.refLine2Width]].forEach(([show, v, lbl, c, w]) => {
+                if (!show) return;
+                const valor = this.formatValue(v as number, fmt);
+                items.push({ label: lbl ? `${lbl} · ${valor}` : valor, draw: (x) => {
+                    const ln = this.mkEl("line");
+                    ln.setAttribute("x1", String(x)); ln.setAttribute("x2", String(x + 16));
+                    ln.setAttribute("y1", String(mid)); ln.setAttribute("y2", String(mid));
+                    ln.setAttribute("stroke", c as string); ln.setAttribute("stroke-width", String(Math.min(3, w as number)));
+                    ln.setAttribute("stroke-dasharray", "4,2");
+                    this.rootSvg.appendChild(ln);
+                    return 16;
+                }});
+            });
+        }
+
         // Forecast — el mismo símbolo que en el gráfico: triángulo en horizontal, rombo en vertical (1.6: antes siempre rombo)
         const vertical = s.orientation === "vertical" && (this.isPro || this.proPreview);
         if (hasForecast) items.push({ label: this.names.forecast, draw: (x) => {
@@ -1898,12 +1919,12 @@ export class BulletChartPro implements IVisual {
 
         // Measure total width to center the legend
         const ITEM_GAP   = 16;
-        const LABEL_PX   = fs * 0.62;
-        const totalW = items.reduce((sum, it) => sum + 14 + 4 + it.label.length * LABEL_PX + ITEM_GAP, 0);
+        const anchoTxt   = (txt: string) => this.medir(txt, fs, "400", ff);   // ancho real (antes letras × 0,62)
+        const totalW = items.reduce((sum, it) => sum + 14 + 4 + anchoTxt(it.label) + ITEM_GAP, 0);
         let x = Math.max(4, (vpW - totalW) / 2);
 
         items.forEach(it => {
-            if (x + 18 + it.label.length * LABEL_PX > vpW) return;   // no cabe: fuera, mejor que cortado
+            if (x + 18 + anchoTxt(it.label) > vpW) return;   // no cabe: fuera, mejor que cortado
             const iconW = it.draw(x);
             x += iconW + 4;
 
@@ -1918,7 +1939,7 @@ export class BulletChartPro implements IVisual {
             t.setAttribute("pointer-events", "none");
             t.textContent = it.label;
             this.rootSvg.appendChild(t);
-            x += it.label.length * LABEL_PX + ITEM_GAP;
+            x += anchoTxt(it.label) + ITEM_GAP;
         });
         this.tagFrom(n0, "legend", false);
 
@@ -2238,7 +2259,7 @@ export class BulletChartPro implements IVisual {
             this.rootSvg.appendChild(ln);
 
             const displayLabel = rl.label || this.formatValue(rl.value, formatStr);
-            if (displayLabel) {
+            if (displayLabel && s.refLabelPosition !== "legend") {   // "In the legend": la etiqueta va abajo
                 const t = this.mkEl("text");
                 // Encima de las filas, en su franja (labelAbove); en small multiples, dentro del panel. Cerca del borde
                 // derecho la etiqueta se alinea a la izquierda de la línea para no salirse.
@@ -2288,7 +2309,7 @@ export class BulletChartPro implements IVisual {
             this.rootSvg.appendChild(ln);
 
             const displayLabel = rl.label || this.formatValue(rl.value, formatStr);
-            if (displayLabel) {
+            if (displayLabel && s.refLabelPosition !== "legend") {   // "In the legend": la etiqueta va abajo
                 const t = this.mkEl("text");
                 t.setAttribute("x",           String(xLeft + 2));
                 t.setAttribute("y",           String(y - 2));

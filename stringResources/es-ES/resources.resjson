@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "Línea 1 – Grosor",
   "Visual_ReferenceLines_RefLine2Width": "Línea 2 – Grosor",
   "Visual_Trellis_TitleFontFamily": "Fuente del título",
-  "Visual_Labels_ValueBold": "Valor en negrita"
+  "Visual_Labels_ValueBold": "Valor en negrita",
+  "Visual_ReferenceLines_LabelPosition": "Posición de la etiqueta",
+  "Enum_refLabel_line": "En la línea",
+  "Enum_refLabel_legend": "En la leyenda"
 }

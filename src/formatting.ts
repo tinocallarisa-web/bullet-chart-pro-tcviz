@@ -136,6 +136,7 @@ export function buildFormattingCards(s: BulletSettings, cats: CategoryColor[]): 
         new ColorPicker({  name: "refLine2Color", displayName: "Line 2 — Color", displayNameKey: "Visual_ReferenceLines_RefLine2Color", value: col(s.refLine2Color) }),
         new NumUpDown({    name: "refLine2Width", displayName: "Line 2 — Width", displayNameKey: "Visual_ReferenceLines_RefLine2Width", value: s.refLine2Width,
             options: { minValue: { type: powerbi.visuals.ValidatorType.Min, value: 0.5 }, maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 6 } } }),
+        new AutoDropdown({ name: "refLabelPosition", displayName: "Label position", displayNameKey: "Visual_ReferenceLines_LabelPosition", value: s.refLabelPosition }),
     ]);
 
     // Visible también en Free: si no, nadie descubre que Pro existe. El nombre ya lleva "[Pro]".

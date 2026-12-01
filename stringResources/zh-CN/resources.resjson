@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "线 1 – 粗细",
   "Visual_ReferenceLines_RefLine2Width": "线 2 – 粗细",
   "Visual_Trellis_TitleFontFamily": "标题字体",
-  "Visual_Labels_ValueBold": "值加粗"
+  "Visual_Labels_ValueBold": "值加粗",
+  "Visual_ReferenceLines_LabelPosition": "标签位置",
+  "Enum_refLabel_line": "在线上",
+  "Enum_refLabel_legend": "在图例中"
 }

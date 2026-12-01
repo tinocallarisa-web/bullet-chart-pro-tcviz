@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "線 1 – 太さ",
   "Visual_ReferenceLines_RefLine2Width": "線 2 – 太さ",
   "Visual_Trellis_TitleFontFamily": "タイトルのフォント",
-  "Visual_Labels_ValueBold": "値を太字"
+  "Visual_Labels_ValueBold": "値を太字",
+  "Visual_ReferenceLines_LabelPosition": "ラベルの位置",
+  "Enum_refLabel_line": "線上",
+  "Enum_refLabel_legend": "凡例内"
 }

@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "Linha 1 – Espessura",
   "Visual_ReferenceLines_RefLine2Width": "Linha 2 – Espessura",
   "Visual_Trellis_TitleFontFamily": "Fonte do título",
-  "Visual_Labels_ValueBold": "Valor em negrito"
+  "Visual_Labels_ValueBold": "Valor em negrito",
+  "Visual_ReferenceLines_LabelPosition": "Posição do rótulo",
+  "Enum_refLabel_line": "Na linha",
+  "Enum_refLabel_legend": "Na legenda"
 }

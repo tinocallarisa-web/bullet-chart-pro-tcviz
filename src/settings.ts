@@ -71,6 +71,7 @@ export interface BulletSettings {
     refLine2Label:      string;
     refLine2Color:      string;
     refLine2Width:      number;   // px
+    refLabelPosition:   "line" | "legend";
 
     // ── Trellis / Small Multiples (Pro) ───────────────────────────────
     trellisEnabled:     boolean;
@@ -156,6 +157,7 @@ export function getDefaultSettings(): BulletSettings {
         refLine2Label:      "",
         refLine2Color:      "#FB8C00",
         refLine2Width:      1.5,
+        refLabelPosition:   "line",
 
         trellisEnabled:     true,    // con licencia, poner un campo en Small Multiples By ya divide
         trellisColumns:     2,

@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "Linea 1 – Spessore",
   "Visual_ReferenceLines_RefLine2Width": "Linea 2 – Spessore",
   "Visual_Trellis_TitleFontFamily": "Carattere del titolo",
-  "Visual_Labels_ValueBold": "Valore in grassetto"
+  "Visual_Labels_ValueBold": "Valore in grassetto",
+  "Visual_ReferenceLines_LabelPosition": "Posizione etichetta",
+  "Enum_refLabel_line": "Sulla linea",
+  "Enum_refLabel_legend": "Nella legenda"
 }

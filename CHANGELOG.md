@@ -16,6 +16,9 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
 - **Reference line width.** *Reference lines → Line 1 / Line 2 — Width* (0.5–6, default 1.5); it was fixed at 1.5.
   The dashes grow with the line so a thick line still reads as dashed.
 - **Bold value.** *Labels → Bold value* (on by default, as before): the actual value no longer has to be bold.
+- **Reference line labels in the legend.** *Reference lines → Label position*: *On the line* (the default, as before) or
+  *In the legend*, which adds each line to the legend with its dashed colour and its label (or its value) and frees
+  the strip above the rows; in small multiples the label is no longer repeated in every panel.
 - **Small multiples title font.** *Small multiples → Title font*; until you choose one, titles use the label font
   (and the style's font), as before.
 

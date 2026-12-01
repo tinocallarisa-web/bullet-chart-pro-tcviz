@@ -176,5 +176,8 @@
   "Visual_ReferenceLines_RefLine1Width": "Lijn 1 – Dikte",
   "Visual_ReferenceLines_RefLine2Width": "Lijn 2 – Dikte",
   "Visual_Trellis_TitleFontFamily": "Lettertype van titel",
-  "Visual_Labels_ValueBold": "Waarde vet"
+  "Visual_Labels_ValueBold": "Waarde vet",
+  "Visual_ReferenceLines_LabelPosition": "Positie van label",
+  "Enum_refLabel_line": "Op de lijn",
+  "Enum_refLabel_legend": "In de legenda"
 }

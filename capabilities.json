@@ -750,6 +750,24 @@
           "type": {
             "numeric": true
           }
+        },
+        "refLabelPosition": {
+          "displayName": "Label position",
+          "displayNameKey": "Visual_ReferenceLines_LabelPosition",
+          "type": {
+            "enumeration": [
+              {
+                "value": "line",
+                "displayName": "On the line",
+                "displayNameKey": "Enum_refLabel_line"
+              },
+              {
+                "value": "legend",
+                "displayName": "In the legend",
+                "displayNameKey": "Enum_refLabel_legend"
+              }
+            ]
+          }
         }
       }
     },
