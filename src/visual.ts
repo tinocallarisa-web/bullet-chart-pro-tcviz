@@ -62,6 +62,10 @@ const TARGET_W        = 3;
 const TARGET_H_RATIO  = 0.80;
 const FORECAST_SIZE   = 5;
 const CHART_PAD_R     = 8;
+/** Margen de la escala en horizontal sobre el máximo: lo justo para las marcas de objetivo y previsión. Antes 10 %:
+ *  la barra más larga dejaba un hueco grande antes de las cifras (Tino, 01-12-2026). En vertical sigue el 10 %: las
+ *  cifras van encima de la barra. */
+const HEADROOM_H      = 1.03;
 const TRELLIS_TITLE_H = 28;
 const MIN_PANEL_W     = 220;  // below this a small-multiples panel is unreadable: use fewer columns
 const VERT_PAD_TOP    = 8;
@@ -1012,7 +1016,7 @@ export class BulletChartPro implements IVisual {
         const chartH  = vpH - legendH - axisH - refH;
         const { min: rMin, max: rMax } = this.calcRange(data);
         const domainMin  = Math.min(0, rMin);
-        const domainMax  = rMax * 1.1 || 1;
+        const domainMax  = rMax * HEADROOM_H || 1;
         const totalDomain = domainMax - domainMin;
 
         // 1.6: "Ajustar al visual" reparte todo el alto entre las filas (antes, tope de 72 px y hueco debajo);
@@ -1212,7 +1216,7 @@ export class BulletChartPro implements IVisual {
                 t.textContent = fmtd;
                 t.setAttribute("data-o", "labels");
                 g.appendChild(t);
-                rx += Math.ceil(fmtd.length * fs * 0.62 + 8);
+                rx += Math.ceil(this.medir(fmtd, fs, s.valueBold ? "600" : "400") + 10);
             }
 
             if (s.showTargetValue && d.target != null && this.rp.target) {
@@ -1228,7 +1232,7 @@ export class BulletChartPro implements IVisual {
                 t.textContent = label;
                 t.setAttribute("data-o", "labels");
                 g.appendChild(t);
-                rx += Math.ceil(label.length * fs * 0.62 + 8);
+                rx += Math.ceil(this.medir(label, fs) + 10);
             }
 
             if (s.showVariance && d.variance != null) {
@@ -1344,11 +1348,12 @@ export class BulletChartPro implements IVisual {
      * luego la desviación, luego el objetivo. Lo omitido sigue en el tooltip.
      */
     private rightPanelMode(data: BulletDataPoint[], s: BulletSettings, rightW: number) {
-        const fs = s.fontSize, w = (txt: string) => Math.ceil(txt.length * fs * 0.6 + 8);
+        // Mismas medidas que el dibujo y estimateRightW (texto medido + separación); antes, letras × 0,6.
+        const fs = s.fontSize, w = (txt: string) => Math.ceil(this.medir(txt, fs) + 6);
         let wv = 0, wt = 0, wFull = 0, wPct = 0;
         data.forEach(d => {
-            if (s.showActualValue && d.actual != null) wv = Math.max(wv, w(this.formatValue(d.actual, d.formatActual)));
-            if (s.showTargetValue && d.target != null) wt = Math.max(wt, w(`${this.t("UI_TargetShort", "T:")} ${this.formatValue(d.target, d.formatTarget)}`));
+            if (s.showActualValue && d.actual != null) wv = Math.max(wv, Math.ceil(this.medir(this.formatValue(d.actual, d.formatActual), fs, s.valueBold ? "600" : "400") + 10));
+            if (s.showTargetValue && d.target != null) wt = Math.max(wt, Math.ceil(this.medir(`${this.t("UI_TargetShort", "T:")} ${this.formatValue(d.target, d.formatTarget)}`, fs) + 10));
             if (s.showVariance && d.variance != null) {
                 const base = "▲ +" + this.formatValue(Math.abs(d.variance), d.formatActual);
                 const pct = d.variancePct != null ? this.pctText(d.variancePct) : "";
@@ -1659,7 +1664,8 @@ export class BulletChartPro implements IVisual {
         const allow      = this.canInteract();
         const { min: gRMin, max: gRMax } = this.calcRange(allData);
         const globalDomainMin = Math.min(0, gRMin);
-        const globalDomainMax = gRMax * 1.1 || 1;
+        const holgura = s.orientation === "vertical" ? 1.1 : HEADROOM_H;
+        const globalDomainMax = gRMax * holgura || 1;
         const globalTotalDomain = globalDomainMax - globalDomainMin;
 
         const totalTrellisH = legendH + GAP + nRows * (panelH + GAP);
@@ -1673,7 +1679,7 @@ export class BulletChartPro implements IVisual {
             const py   = panelOffY + GAP + row * (panelH + GAP);
             const { min: pRMin, max: pRMax } = this.calcRange(panel.data);
             const pDomainMin   = s.trellisSyncScale ? globalDomainMin   : Math.min(0, pRMin);
-            const pDomainMax   = s.trellisSyncScale ? globalDomainMax   : pRMax * 1.1 || 1;
+            const pDomainMax   = s.trellisSyncScale ? globalDomainMax   : pRMax * holgura || 1;
             const pTotalDomain = s.trellisSyncScale ? globalTotalDomain : pDomainMax - pDomainMin;
             const pBandMax     = s.trellisSyncScale ? gRMax              : pRMax; // raw max for band thresholds
 
@@ -1748,25 +1754,34 @@ export class BulletChartPro implements IVisual {
 
     // Estimate the pixel width needed for the right panel (values + variance text).
     // Uses the same formula as renderHRow so the column fits without manual tuning.
+    /** Ancho real de un texto (canvas fuera del DOM), con la fuente y el peso con que se dibuja. */
+    private lienzo: CanvasRenderingContext2D | null = null;
+    private medir(texto: string, fs: number, peso = "400"): number {
+        if (!this.lienzo) this.lienzo = document.createElement("canvas").getContext("2d");
+        if (!this.lienzo) return texto.length * fs * 0.62;
+        this.lienzo.font = `${peso} ${fs}px ${this.settings?.fontFamily ?? "sans-serif"}`;
+        return this.lienzo.measureText(texto).width;
+    }
+
     private estimateRightW(data: BulletDataPoint[], s: BulletSettings, fs: number): number {
         if (!s.showActualValue && !s.showVariance && !s.showTargetValue) return 0;
         let maxW = 0;
         data.forEach(d => {
             let w = 0;
             if (s.showActualValue && d.actual != null)
-                w += Math.ceil(this.formatValue(d.actual, d.formatActual).length * fs * 0.62 + 10);
+                w += Math.ceil(this.medir(this.formatValue(d.actual, d.formatActual), fs, s.valueBold ? "600" : "400") + 10);
             if (s.showTargetValue && d.target != null)
-                w += Math.ceil((`${this.t("UI_TargetShort", "T:")} ${this.formatValue(d.target, d.formatTarget)}`).length * fs * 0.62 + 10);
+                w += Math.ceil(this.medir(`${this.t("UI_TargetShort", "T:")} ${this.formatValue(d.target, d.formatTarget)}`, fs) + 10);
             if (s.showVariance && d.variance != null) {
                 const absV = this.formatValue(Math.abs(d.variance), d.formatActual);
                 let txt    = (d.variance >= 0 ? "▲ +" : "▼ ") + absV;
                 if (s.showVariancePct && d.variancePct != null)
                     txt   += ` (${this.pctText(d.variancePct)})`;
-                w += Math.ceil(txt.length * fs * 0.62 + 6);
+                w += Math.ceil(this.medir(txt, fs) + 6);
             }
             maxW = Math.max(maxW, w);
         });
-        return maxW + 8; // small safety margin
+        return maxW + 4; // margen (antes 8, con una estimación por letras que ya sobraba)
     }
 
     private hLayout(s: BulletSettings, vpW: number, targetRowH?: number, autoRightW?: number, minRowH = 28) {
@@ -2194,6 +2209,14 @@ export class BulletChartPro implements IVisual {
             { show: s.refLine1Show, value: s.refLine1Value, label: s.refLine1Label, color: s.refLine1Color, width: s.refLine1Width },
             { show: s.refLine2Show, value: s.refLine2Value, label: s.refLine2Label, color: s.refLine2Color, width: s.refLine2Width },
         ];
+        // Dos etiquetas que se pisarían (líneas cercanas): la de la izquierda va a la izquierda de su línea y la otra a la
+        // derecha (Tino, 01-12-2026: "$25" y "20000" encima una de otra).
+        const vis = lines.filter(rl => rl.show).map(rl => ({ rl, x: xOf(rl.value), w: this.medir(rl.label || this.formatValue(rl.value, formatStr), fs) }));
+        const lado = new Map<object, "start" | "end">();
+        if (vis.length === 2) {
+            const [a, b] = vis[0].x <= vis[1].x ? vis : [vis[1], vis[0]];
+            if (a.x + 4 + a.w + 6 > b.x + 4 && a.x - 4 - a.w >= labelW) { lado.set(a.rl, "end"); lado.set(b.rl, "start"); }
+        }
         lines.forEach(rl => {
             if (!rl.show) return;
             const x = xOf(rl.value);
@@ -2214,7 +2237,7 @@ export class BulletChartPro implements IVisual {
                 const t = this.mkEl("text");
                 // Encima de las filas, en su franja (labelAbove); en small multiples, dentro del panel. Cerca del borde
                 // derecho la etiqueta se alinea a la izquierda de la línea para no salirse.
-                const right = x > labelW + chartW * 0.75;
+                const right = lado.has(rl) ? lado.get(rl) === "end" : x > labelW + chartW * 0.75;
                 t.setAttribute("x",           String(right ? x - 4 : x + 4));
                 t.setAttribute("text-anchor", right ? "end" : "start");
                 t.setAttribute("y",           String(labelAbove ? chartTop - 5 : chartTop + fs + 2));

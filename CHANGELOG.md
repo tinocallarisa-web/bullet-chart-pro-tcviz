@@ -23,6 +23,12 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
 - **Small multiples: the reference line label covered the first bar** of every panel. Each panel now keeps a thin
   strip under its title for the labels, as the single chart does.
 
+- **Space between the bars and the values.** The horizontal scale ended 10 % past the largest value, so there was a
+  wide gap before the values; it now leaves 3 %, just room for the target and forecast markers (vertical keeps 10 %,
+  the values sit above the bars). The values column is sized from the real text width instead of an estimate per
+  letter, so there is no spare room after the variance.
+- **Two reference line labels close together overlapped.** The left one now goes to the left of its line.
+
 ### Changed
 - **Report theme takes the colours of your report theme.** The bar is the theme's first data colour, the target
   the text colour, the forecast its second colour, the variance its good and bad colours, and the bands go from the
