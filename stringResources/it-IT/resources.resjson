@@ -174,5 +174,6 @@
   "Visual_Layout_RowHeight": "Altezza riga fissa (px)",
   "Visual_Layout_BarHeightPct": "Spessore barra % della riga (10-90)",
   "Visual_ReferenceLines_RefLine1Width": "Linea 1 – Spessore",
-  "Visual_ReferenceLines_RefLine2Width": "Linea 2 – Spessore"
+  "Visual_ReferenceLines_RefLine2Width": "Linea 2 – Spessore",
+  "Visual_Trellis_TitleFontFamily": "Carattere del titolo"
 }

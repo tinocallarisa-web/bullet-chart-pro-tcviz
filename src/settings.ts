@@ -81,6 +81,7 @@ export interface BulletSettings {
     trellisTitleColor: string;
     trellisGap:         number;   // 1.6: las 9 opciones comunes de small multiples
     trellisTitleSize:   number;
+    trellisTitleFontFamily: string;   // vacío = la de las etiquetas
     trellisTitleBold:   boolean;
     trellisTitleAlign:  "left" | "center";
     trellisBorder:      boolean;
@@ -164,6 +165,7 @@ export function getDefaultSettings(): BulletSettings {
         // Valores de la 1.5 como defecto, para que los informes guardados no cambien de aspecto.
         trellisGap:         10,
         trellisTitleSize:   TEXT_DEFAULTS.smTitle,     // pt
+        trellisTitleFontFamily: "",
         trellisTitleBold:   true,
         trellisTitleAlign:  "center",
         trellisBorder:      true,

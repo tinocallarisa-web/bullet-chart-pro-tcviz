@@ -825,6 +825,15 @@
             "numeric": true
           }
         },
+        "titleFontFamily": {
+          "displayName": "Title font",
+          "displayNameKey": "Visual_Trellis_TitleFontFamily",
+          "type": {
+            "formatting": {
+              "fontFamily": true
+            }
+          }
+        },
         "titleBold": {
           "displayName": "Bold title",
           "displayNameKey": "Visual_Trellis_TitleBold",

@@ -15,6 +15,8 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
 ### Added
 - **Reference line width.** *Reference lines → Line 1 / Line 2 — Width* (0.5–6, default 1.5); it was fixed at 1.5.
   The dashes grow with the line so a thick line still reads as dashed.
+- **Small multiples title font.** *Small multiples → Title font*; until you choose one, titles use the label font
+  (and the style's font), as before.
 
 ### Changed
 - **Report theme takes the colours of your report theme.** The bar is the theme's first data colour, the target

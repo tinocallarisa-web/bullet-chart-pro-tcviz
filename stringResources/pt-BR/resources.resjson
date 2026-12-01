@@ -174,5 +174,6 @@
   "Visual_Layout_RowHeight": "Altura fixa da linha (px)",
   "Visual_Layout_BarHeightPct": "Espessura da barra % da linha (10-90)",
   "Visual_ReferenceLines_RefLine1Width": "Linha 1 – Espessura",
-  "Visual_ReferenceLines_RefLine2Width": "Linha 2 – Espessura"
+  "Visual_ReferenceLines_RefLine2Width": "Linha 2 – Espessura",
+  "Visual_Trellis_TitleFontFamily": "Fonte do título"
 }

@@ -513,6 +513,7 @@ export class BulletChartPro implements IVisual {
             trellisGap:         Math.min(60, Math.max(0, num("trellis","gap", d.trellisGap))),
             trellisTitleSize:   Math.min(40, Math.max(6, num("trellis","titleSize", d.trellisTitleSize))),
             trellisTitleBold:   bool("trellis","titleBold",           d.trellisTitleBold),
+            trellisTitleFontFamily: str("trellis","titleFontFamily",  d.trellisTitleFontFamily),
             trellisTitleAlign:  str( "trellis","titleAlign",          d.trellisTitleAlign) as any,
             trellisBorder:      bool("trellis","border",              d.trellisBorder),
             hcMode:             str( "accessibility","highContrast",  d.hcMode) as any,
@@ -543,6 +544,8 @@ export class BulletChartPro implements IVisual {
         }
         // Tamaños del panel en pt, como los nativos (norma de la cartera, 27-11-2026). El panel lee esta copia en pt;
         // el dibujo, todo en px desde aquí, sin tocar cada sitio que mide o pinta texto.
+        // Fuente de los títulos de small multiples (1.6.1): sin elegir, la de las etiquetas (y la del estilo).
+        if (!s.trellisTitleFontFamily) s.trellisTitleFontFamily = s.fontFamily;
         this.settingsPanel = { ...s };
         const k = this.escalaTexto;
         s.minTextSize      = ptToPx(s.minTextSize);
@@ -551,6 +554,7 @@ export class BulletChartPro implements IVisual {
         s.trellisTitleSize = Math.max(s.minTextSize, ptToPx(s.trellisTitleSize) * k);
         s.fontFamily       = fontStack(s.fontFamily);
         s.legendFontFamily = fontStack(s.legendFontFamily);
+        s.trellisTitleFontFamily = fontStack(s.trellisTitleFontFamily);
         return s;
     }
 
@@ -1692,7 +1696,7 @@ export class BulletChartPro implements IVisual {
                 tt.setAttribute("text-anchor", left ? "start" : "middle");
                 // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 tt.setAttribute("font-size",   String(s.trellisTitleSize));
-                tt.setAttribute("font-family", s.fontFamily);
+                tt.setAttribute("font-family", s.trellisTitleFontFamily);
                 tt.setAttribute("font-weight", s.trellisTitleBold ? "600" : "400");
                 tt.setAttribute("fill",        s.trellisTitleColor);
                 tt.textContent = this.ellipsis(panel.title, panelW - 16, s.trellisTitleSize);

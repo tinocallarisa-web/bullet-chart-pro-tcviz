@@ -174,5 +174,6 @@
   "Visual_Layout_RowHeight": "고정 행 높이(px)",
   "Visual_Layout_BarHeightPct": "막대 두께(행의 %, 10-90)",
   "Visual_ReferenceLines_RefLine1Width": "선 1 – 두께",
-  "Visual_ReferenceLines_RefLine2Width": "선 2 – 두께"
+  "Visual_ReferenceLines_RefLine2Width": "선 2 – 두께",
+  "Visual_Trellis_TitleFontFamily": "제목 글꼴"
 }

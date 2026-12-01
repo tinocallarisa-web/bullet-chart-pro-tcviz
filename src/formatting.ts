@@ -147,6 +147,7 @@ export function buildFormattingCards(s: BulletSettings, cats: CategoryColor[]): 
         new ToggleSwitch({ name: "trellisShowTitle", displayName: "Show panel titles",        displayNameKey: "Visual_Trellis_TrellisShowTitle", value: s.trellisShowTitle }),
         new NumUpDown({    name: "titleSize",        displayName: "Title size",               displayNameKey: "Visual_Trellis_TitleSize",        value: s.trellisTitleSize, visible: s.trellisShowTitle }),
         new ColorPicker({  name: "trellisTitleColor",  displayName: "Panel title color",      displayNameKey: "Visual_Trellis_TrellisTitleColor",  value: col(s.trellisTitleColor), visible: s.trellisShowTitle }),
+        new FontPicker({   name: "titleFontFamily",  displayName: "Title font",               displayNameKey: "Visual_Trellis_TitleFontFamily",  value: s.trellisTitleFontFamily, visible: s.trellisShowTitle }),
         new ToggleSwitch({ name: "titleBold",        displayName: "Bold title",               displayNameKey: "Visual_Trellis_TitleBold",        value: s.trellisTitleBold, visible: s.trellisShowTitle }),
         new AutoDropdown({ name: "titleAlign",       displayName: "Title alignment",          displayNameKey: "Visual_Trellis_TitleAlign",       value: s.trellisTitleAlign, visible: s.trellisShowTitle }),
         new ColorPicker({  name: "trellisPanelColor",  displayName: "Panel background color", displayNameKey: "Visual_Trellis_TrellisPanelColor",  value: col(s.trellisPanelColor) }),

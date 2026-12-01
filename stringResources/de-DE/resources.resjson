@@ -174,5 +174,6 @@
   "Visual_Layout_RowHeight": "Feste Zeilenhöhe (px)",
   "Visual_Layout_BarHeightPct": "Balkenstärke % der Zeile (10-90)",
   "Visual_ReferenceLines_RefLine1Width": "Linie 1 – Stärke",
-  "Visual_ReferenceLines_RefLine2Width": "Linie 2 – Stärke"
+  "Visual_ReferenceLines_RefLine2Width": "Linie 2 – Stärke",
+  "Visual_Trellis_TitleFontFamily": "Titelschriftart"
 }

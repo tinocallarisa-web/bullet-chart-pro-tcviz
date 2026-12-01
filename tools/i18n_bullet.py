@@ -39,6 +39,7 @@ P = {
 "Show actual value": ["Mostrar valor real", "Afficher la valeur réelle", "Istwert anzeigen", "Mostra valore effettivo", "Werkelijke waarde weergeven", "Pokaż wartość rzeczywistą", "実績値を表示", "显示实际值", "실적 값 표시", "Mostrar valor real"],
 "Show target value": ["Mostrar valor da meta", "Afficher la valeur cible", "Zielwert anzeigen", "Mostra valore obiettivo", "Doelwaarde weergeven", "Pokaż wartość celu", "目標値を表示", "显示目标值", "목표 값 표시", "Mostrar valor del objetivo"],
 "Font size": ["Tamanho da fonte", "Taille de police", "Schriftgröße", "Dimensione carattere", "Tekengrootte", "Rozmiar czcionki", "フォント サイズ", "字号", "글꼴 크기", "Tamaño de fuente"],
+"Title font": ["Fonte do título", "Police du titre", "Titelschriftart", "Carattere del titolo", "Lettertype van titel", "Czcionka tytułu", "タイトルのフォント", "标题字体", "제목 글꼴", "Fuente del título"],
 "Font family": ["Família da fonte", "Famille de police", "Schriftfamilie", "Famiglia di caratteri", "Lettertypefamilie", "Rodzina czcionek", "フォント ファミリ", "字体系列", "글꼴 패밀리", "Familia de fuentes"],
 "Layout": ["Layout", "Disposition", "Layout", "Layout", "Indeling", "Układ", "レイアウト", "布局", "레이아웃", "Diseño"],
 "Category column width % (5-40)": ["Largura da coluna de categoria % (5-40)", "Largeur de la colonne de catégorie % (5-40)", "Breite der Kategoriespalte % (5-40)", "Larghezza colonna categoria % (5-40)", "Breedte categoriekolom % (5-40)", "Szerokość kolumny kategorii % (5-40)", "カテゴリ列の幅 % (5-40)", "类别列宽度 % (5-40)", "범주 열 너비 % (5-40)", "Ancho de la columna de categoría % (5-40)"],
