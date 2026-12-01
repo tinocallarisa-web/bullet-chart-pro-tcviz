@@ -1,6 +1,6 @@
 # AppSource listing copy — Bullet Chart Pro v1.6.1.0
 
-**1.6.1.0 does not change the description**: Pro activation with both plans, Report theme colours, sizes in pt, reference
+**1.6.1.0 changes the description only in WHAT'S NEW** (paste the HTML of `utillaje/ficha_html.py` again): Pro activation with both plans, Report theme colours, sizes in pt, reference
 line width and label position, Bold value, title font and layout fixes. Only the certification notes are pasted
 again. The 1.6.0.0 notes below still apply.
 
@@ -107,14 +107,13 @@ GETTING STARTED
 Documentation, field reference and FAQ: https://tinocallarisa-web.github.io/bullet-chart-pro-tcviz/support.html
 Support: support@tcviz.com — every message is answered by a person.
 
-WHAT'S NEW IN 1.6.0.0
-• Seven collection styles, all free; reports saved with the 1.5 templates open with the closest one
-• Sort card: actual, target, variance, variance % or category name
-• Accessibility card: high contrast On, focus colour and width, minimum text size
-• Conditional formatting (fx) on the target marker
-• Rows that fit the visual or a fixed row height, bar thickness, gridlines and axis title
-• Reference line labels in their own strip above the rows
-• Small multiples: automatic columns, spacing, title size, colour, bold and alignment, panel border
+WHAT'S NEW IN 1.6.1.0
+• Report theme takes your report theme's colours: bar, target, forecast and variance
+• Text in points, like the native visuals, and text that shrinks with the visual on small tiles
+• Reference lines: line width, and labels on the line or in the legend
+• Bold value switch and small multiples title font
+• Tighter layout: values next to the bars, a forecast marker the size of the variance arrows
+1.6.0.0 added seven collection styles, sort, an accessibility card and fx on the target.
 ```
 
 ## Images
