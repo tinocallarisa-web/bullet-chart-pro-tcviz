@@ -175,5 +175,6 @@
   "Visual_Layout_BarHeightPct": "Grubość słupka % wiersza (10-90)",
   "Visual_ReferenceLines_RefLine1Width": "Linia 1 – Grubość",
   "Visual_ReferenceLines_RefLine2Width": "Linia 2 – Grubość",
-  "Visual_Trellis_TitleFontFamily": "Czcionka tytułu"
+  "Visual_Trellis_TitleFontFamily": "Czcionka tytułu",
+  "Visual_Labels_ValueBold": "Pogrubiona wartość"
 }

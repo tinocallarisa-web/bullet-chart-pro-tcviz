@@ -15,6 +15,7 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
 ### Added
 - **Reference line width.** *Reference lines → Line 1 / Line 2 — Width* (0.5–6, default 1.5); it was fixed at 1.5.
   The dashes grow with the line so a thick line still reads as dashed.
+- **Bold value.** *Labels → Bold value* (on by default, as before): the actual value no longer has to be bold.
 - **Small multiples title font.** *Small multiples → Title font*; until you choose one, titles use the label font
   (and the style's font), as before.
 
@@ -27,6 +28,8 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
   the text colour, the forecast its second colour, the variance its good and bad colours, and the bands go from the
   background towards the secondary text. Before, Report theme kept a fixed blue bar and black target. Colours you set
   yourself still win.
+- **One floor for text: *Minimum text size*.** Axis numbers no longer stop at a fixed 9 px and a vertical value that
+  does not fit no longer stops at 8 px: lower *Minimum text size* (6–24 pt) and they can go down to it.
 - **Text shrinks with the visual.** Below about 760 × 440 every text (labels, values, legend, small multiple titles)
   scales down with the visual, to 60 % at most and never below *Minimum text size*. Above that size nothing changes.
 - **Text sizes are in points, like the native visuals.** Labels, legend, small multiple titles and *Minimum text size*

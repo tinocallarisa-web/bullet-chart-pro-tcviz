@@ -175,5 +175,6 @@
   "Visual_Layout_BarHeightPct": "Grosor de la barra % de la fila (10-90)",
   "Visual_ReferenceLines_RefLine1Width": "Línea 1 – Grosor",
   "Visual_ReferenceLines_RefLine2Width": "Línea 2 – Grosor",
-  "Visual_Trellis_TitleFontFamily": "Fuente del título"
+  "Visual_Trellis_TitleFontFamily": "Fuente del título",
+  "Visual_Labels_ValueBold": "Valor en negrita"
 }

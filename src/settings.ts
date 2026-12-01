@@ -31,6 +31,7 @@ export interface BulletSettings {
     showCategoryLabel:  boolean;
     showActualValue:    boolean;
     showTargetValue:    boolean;
+    valueBold:          boolean;
     fontSize:           number;
     fontFamily:         string;
     labelWidthPct:      number;   // % of viewport width for category column (5-40)
@@ -119,6 +120,7 @@ export function getDefaultSettings(): BulletSettings {
         showCategoryLabel:  true,
         showActualValue:    true,
         showTargetValue:    false,
+        valueBold:          true,
         fontSize:           TEXT_DEFAULTS.dataLabel,   // pt (antes px)
         fontFamily:         FONT_STACK,
         labelWidthPct:      22,

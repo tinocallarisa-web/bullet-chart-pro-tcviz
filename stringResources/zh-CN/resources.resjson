@@ -175,5 +175,6 @@
   "Visual_Layout_BarHeightPct": "条形粗细占行的 % (10-90)",
   "Visual_ReferenceLines_RefLine1Width": "线 1 – 粗细",
   "Visual_ReferenceLines_RefLine2Width": "线 2 – 粗细",
-  "Visual_Trellis_TitleFontFamily": "标题字体"
+  "Visual_Trellis_TitleFontFamily": "标题字体",
+  "Visual_Labels_ValueBold": "值加粗"
 }

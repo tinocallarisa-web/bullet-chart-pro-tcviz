@@ -175,5 +175,6 @@
   "Visual_Layout_BarHeightPct": "막대 두께(행의 %, 10-90)",
   "Visual_ReferenceLines_RefLine1Width": "선 1 – 두께",
   "Visual_ReferenceLines_RefLine2Width": "선 2 – 두께",
-  "Visual_Trellis_TitleFontFamily": "제목 글꼴"
+  "Visual_Trellis_TitleFontFamily": "제목 글꼴",
+  "Visual_Labels_ValueBold": "값 굵게"
 }

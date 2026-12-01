@@ -175,5 +175,6 @@
   "Visual_Layout_BarHeightPct": "Bar thickness % of row (10-90)",
   "Visual_ReferenceLines_RefLine1Width": "Line 1 – Width",
   "Visual_ReferenceLines_RefLine2Width": "Line 2 – Width",
-  "Visual_Trellis_TitleFontFamily": "Title font"
+  "Visual_Trellis_TitleFontFamily": "Title font",
+  "Visual_Labels_ValueBold": "Bold value"
 }

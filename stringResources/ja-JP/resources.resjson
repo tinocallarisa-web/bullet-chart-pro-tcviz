@@ -175,5 +175,6 @@
   "Visual_Layout_BarHeightPct": "バーの太さ (行の %、10-90)",
   "Visual_ReferenceLines_RefLine1Width": "線 1 – 太さ",
   "Visual_ReferenceLines_RefLine2Width": "線 2 – 太さ",
-  "Visual_Trellis_TitleFontFamily": "タイトルのフォント"
+  "Visual_Trellis_TitleFontFamily": "タイトルのフォント",
+  "Visual_Labels_ValueBold": "値を太字"
 }

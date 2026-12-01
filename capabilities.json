@@ -451,6 +451,13 @@
             "bool": true
           }
         },
+        "valueBold": {
+          "displayName": "Bold value",
+          "displayNameKey": "Visual_Labels_ValueBold",
+          "type": {
+            "bool": true
+          }
+        },
         "fontSize": {
           "displayName": "Font size",
           "displayNameKey": "Visual_Labels_FontSize",

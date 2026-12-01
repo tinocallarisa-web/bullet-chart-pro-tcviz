@@ -472,6 +472,7 @@ export class BulletChartPro implements IVisual {
             showCategoryLabel:  bool("labels", "showCategoryLabel",  d.showCategoryLabel),
             showActualValue:    bool("labels", "showActualValue",    d.showActualValue),
             showTargetValue:    bool("labels", "showTargetValue",    d.showTargetValue),
+            valueBold:          bool("labels", "valueBold",          d.valueBold),
             fontSize:           num( "labels", "fontSize",           d.fontSize),
             fontFamily:         str( "labels", "fontFamily",         d.fontFamily),
             labelWidthPct:      Math.min(40, Math.max(5,  num("layout","labelWidthPct",      d.labelWidthPct))),
@@ -1205,7 +1206,7 @@ export class BulletChartPro implements IVisual {
                 // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 t.setAttribute("font-size",   String(fs));
                 t.setAttribute("font-family", ff);
-                t.setAttribute("font-weight", "600");
+                t.setAttribute("font-weight", s.valueBold ? "600" : "400");   // 1.6.1: configurable (antes fija)
                 t.setAttribute("fill",        textPrimary);
                 t.setAttribute("clip-path",   `url(#${rcid})`);
                 t.textContent = fmtd;
@@ -1385,7 +1386,8 @@ export class BulletChartPro implements IVisual {
     /** Fuente que hace caber el texto en el ancho dado (estimación por carácter), sin pasar de la elegida ni bajar de 8. */
     private fitFs(text: string, maxW: number, fs: number): number {
         const need = text.length * 0.6;
-        return need <= 0 ? fs : Math.max(8, Math.min(fs, Math.floor(maxW / need)));
+        // Suelo = el mínimo de Accesibilidad (antes 8 px fijos): bajarlo en el panel deja encoger hasta ahí.
+        return need <= 0 ? fs : Math.max(this.settings?.minTextSize ?? 8, Math.min(fs, Math.floor(maxW / need)));
     }
 
     /** Alto de la franja de la leyenda: crece con su fuente (antes fijo en 22 px). */
@@ -1393,9 +1395,10 @@ export class BulletChartPro implements IVisual {
         return Math.max(LEGEND_H, Math.ceil((this.settings?.legendFontSize ?? 10) * 2.2));
     }
 
-    /** Fuente de las etiquetas de los ejes: dos puntos menos que la de las etiquetas, nunca menos de 9. */
+    /** Fuente de las etiquetas de los ejes: dos px menos que la de las etiquetas, nunca bajo el mínimo de Accesibilidad
+     *  (antes, además, nunca bajo 9 px fijos: bajar el mínimo no servía). */
     private axisFs(): number {
-        return Math.max(9, this.settings?.minTextSize ?? 6, (this.settings?.fontSize ?? 11) - 2);
+        return Math.max(this.settings?.minTextSize ?? 8, (this.settings?.fontSize ?? 12) - 2);
     }
 
     private drawVerticalContent(
@@ -1506,7 +1509,7 @@ export class BulletChartPro implements IVisual {
                     const vtxt = this.formatValue(d.actual, d.formatActual);
                     // tipografia: px (parseSettings ya pasó a px los pt del panel)
                     t.setAttribute("text-anchor","middle"); t.setAttribute("font-size",String(this.fitFs(vtxt, colW - 2, fs)));
-                    t.setAttribute("font-family",ff); t.setAttribute("font-weight","600"); t.setAttribute("fill",textPrimaryV);
+                    t.setAttribute("font-family",ff); t.setAttribute("font-weight", s.valueBold ? "600" : "400"); t.setAttribute("fill",textPrimaryV);
                     // Halo del fondo: la etiqueta cae sobre las bandas y los marcadores de objetivo.
                     t.setAttribute("paint-order","stroke"); t.setAttribute("stroke", inkV.bg);
                     t.setAttribute("stroke-width","3"); t.setAttribute("stroke-linejoin","round");

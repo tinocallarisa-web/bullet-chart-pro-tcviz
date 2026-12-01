@@ -37,6 +37,7 @@ P = {
 "Labels": ["Rótulos", "Étiquettes", "Beschriftungen", "Etichette", "Labels", "Etykiety", "ラベル", "标签", "레이블", "Etiquetas"],
 "Show category": ["Mostrar categoria", "Afficher la catégorie", "Kategorie anzeigen", "Mostra categoria", "Categorie weergeven", "Pokaż kategorię", "カテゴリを表示", "显示类别", "범주 표시", "Mostrar categoría"],
 "Show actual value": ["Mostrar valor real", "Afficher la valeur réelle", "Istwert anzeigen", "Mostra valore effettivo", "Werkelijke waarde weergeven", "Pokaż wartość rzeczywistą", "実績値を表示", "显示实际值", "실적 값 표시", "Mostrar valor real"],
+"Bold value": ["Valor em negrito", "Valeur en gras", "Wert fett", "Valore in grassetto", "Waarde vet", "Pogrubiona wartość", "値を太字", "值加粗", "값 굵게", "Valor en negrita"],
 "Show target value": ["Mostrar valor da meta", "Afficher la valeur cible", "Zielwert anzeigen", "Mostra valore obiettivo", "Doelwaarde weergeven", "Pokaż wartość celu", "目標値を表示", "显示目标值", "목표 값 표시", "Mostrar valor del objetivo"],
 "Font size": ["Tamanho da fonte", "Taille de police", "Schriftgröße", "Dimensione carattere", "Tekengrootte", "Rozmiar czcionki", "フォント サイズ", "字号", "글꼴 크기", "Tamaño de fuente"],
 "Title font": ["Fonte do título", "Police du titre", "Titelschriftart", "Carattere del titolo", "Lettertype van titel", "Czcionka tytułu", "タイトルのフォント", "标题字体", "제목 글꼴", "Fuente del título"],

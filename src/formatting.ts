@@ -92,6 +92,7 @@ export function buildFormattingCards(s: BulletSettings, cats: CategoryColor[]): 
         new ToggleSwitch({ name: "showCategoryLabel", displayName: "Show category",     displayNameKey: "Visual_Labels_ShowCategoryLabel", value: s.showCategoryLabel }),
         new ToggleSwitch({ name: "showActualValue",   displayName: "Show actual value", displayNameKey: "Visual_Labels_ShowActualValue",   value: s.showActualValue }),
         new ToggleSwitch({ name: "showTargetValue",   displayName: "Show target value", displayNameKey: "Visual_Labels_ShowTargetValue",   value: s.showTargetValue }),
+        new ToggleSwitch({ name: "valueBold",         displayName: "Bold value",        displayNameKey: "Visual_Labels_ValueBold",         value: s.valueBold }),
         new NumUpDown({ name: "fontSize",   displayName: "Font size",   displayNameKey: "Visual_Labels_FontSize",   value: s.fontSize }),
         new FontPicker({ name: "fontFamily", displayName: "Font family", displayNameKey: "Visual_Labels_FontFamily", value: s.fontFamily }),
     ]);
