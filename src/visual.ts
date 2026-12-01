@@ -22,6 +22,7 @@ import {
 } from "powerbi-visuals-utils-onobjectutils";
 import { buildFormattingCards, CategoryColor, COLOR_FIXED_SLICES } from "./formatting";
 import { createProWatermark, renderProWatermark } from "./comun/watermark";
+import { fontStack, ptToPx } from "./comun/tipografia";
 import "./../style/visual.less";
 
 // ═══════════════════════════════════════════════════════════════════
@@ -134,6 +135,11 @@ const LEGACY_TEMPLATES: Record<string, { style: string; keep: Record<string, Rec
     ibcs:     { style: "signal",    keep: {} },
 };
 const PLAN_ID         = "bullet-chart-pro-tcviz";   // Plan ID: última parte del Service ID de Partner Center
+/**
+ * Planes que dan el Pro. Hasta la 1.6 solo se aceptaba PLAN_ID, pero la oferta vendía el plan "bullet-chart-pro":
+ * quien compraba se quedaba en Free (verificado en el catálogo el 24-11-2026). Se aceptan los dos.
+ */
+const PLAN_IDS        = [PLAN_ID, "bullet-chart-pro"];
 
 /**
  * spIdentifier es el Service ID completo de Partner Center ("editor.oferta.plan", p.ej.
@@ -310,7 +316,7 @@ export class BulletChartPro implements IVisual {
             // ServicePlanState: Active = 1, Warning = 2. Warning es el periodo de gracia de un
             // cobro fallido: el cliente ya pagó y conserva Pro mientras se resuelve.
             const pro = !!(r?.plans?.some(
-                (p: any) => matchesPlan(p.spIdentifier, PLAN_ID) && (p.state === 1 || p.state === 2)));
+                (p: any) => PLAN_IDS.some(id => matchesPlan(p.spIdentifier, id)) && (p.state === 1 || p.state === 2)));
             this.licenseResolved = true;
             if (pro && !this.isPro) {
                 this.isPro = true;
@@ -532,8 +538,20 @@ export class BulletChartPro implements IVisual {
             s.trellisTitleColor = hc.fg;
             s.legendColor = hc.fg;
         }
+        // Tamaños del panel en pt, como los nativos (norma de la cartera, 27-11-2026). El panel lee esta copia en pt;
+        // el dibujo, todo en px desde aquí, sin tocar cada sitio que mide o pinta texto.
+        this.settingsPanel = { ...s };
+        s.fontSize         = ptToPx(s.fontSize);
+        s.legendFontSize   = ptToPx(s.legendFontSize);
+        s.trellisTitleSize = ptToPx(s.trellisTitleSize);
+        s.minTextSize      = ptToPx(s.minTextSize);
+        s.fontFamily       = fontStack(s.fontFamily);
+        s.legendFontFamily = fontStack(s.legendFontFamily);
         return s;
     }
+
+    /** Ajustes tal como los ve el panel (tamaños en pt). */
+    private settingsPanel: BulletSettings | null = null;
 
     /**
      * Alto contraste (1.6): el de Windows (siempre) o forzado desde la tarjeta Accesibilidad ("On"). Forzado sin el tema
@@ -1040,6 +1058,7 @@ export class BulletChartPro implements IVisual {
             t.setAttribute("x",           String(labelW - 8));
             t.setAttribute("y",           String(rowH / 2 + fs * 0.38));
             t.setAttribute("text-anchor", "end");
+            // tipografia: px (parseSettings ya pasó a px los pt del panel)
             t.setAttribute("font-size",   String(fs));
             t.setAttribute("font-family", ff);
             t.setAttribute("fill",        textPrimary);
@@ -1151,6 +1170,7 @@ export class BulletChartPro implements IVisual {
                 const t = this.mkEl("text");
                 t.setAttribute("x",           String(rx));
                 t.setAttribute("y",           String(ry));
+                // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 t.setAttribute("font-size",   String(fs));
                 t.setAttribute("font-family", ff);
                 t.setAttribute("font-weight", "600");
@@ -1167,6 +1187,7 @@ export class BulletChartPro implements IVisual {
                 const t = this.mkEl("text");
                 t.setAttribute("x",           String(rx));
                 t.setAttribute("y",           String(ry));
+                // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 t.setAttribute("font-size",   String(fs));
                 t.setAttribute("font-family", ff);
                 t.setAttribute("fill",        textSecondary);
@@ -1189,6 +1210,7 @@ export class BulletChartPro implements IVisual {
                 const t = this.mkEl("text");
                 t.setAttribute("x",           String(rx));
                 t.setAttribute("y",           String(ry));
+                // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 t.setAttribute("font-size",   String(fs));
                 t.setAttribute("font-family", ff);
                 t.setAttribute("fill",        pos ? s.positiveColor : s.negativeColor);
@@ -1450,6 +1472,7 @@ export class BulletChartPro implements IVisual {
                     const labelY = d.actual >= 0 ? Math.max(topY + fs, valY - 3) : valY + fs + 3;
                     t.setAttribute("x",String(colW / 2)); t.setAttribute("y",String(labelY));
                     const vtxt = this.formatValue(d.actual, d.formatActual);
+                    // tipografia: px (parseSettings ya pasó a px los pt del panel)
                     t.setAttribute("text-anchor","middle"); t.setAttribute("font-size",String(this.fitFs(vtxt, colW - 2, fs)));
                     t.setAttribute("font-family",ff); t.setAttribute("font-weight","600"); t.setAttribute("fill",textPrimaryV);
                     // Halo del fondo: la etiqueta cae sobre las bandas y los marcadores de objetivo.
@@ -1475,6 +1498,7 @@ export class BulletChartPro implements IVisual {
                     tv.setAttribute("x",           String(colW / 2));
                     tv.setAttribute("y",           String(Math.max(topY + fs, ty - TARGET_W - 2)));
                     tv.setAttribute("text-anchor", "middle");
+                    // tipografia: px (parseSettings ya pasó a px los pt del panel)
                     tv.setAttribute("font-size",   String(fs));
                     tv.setAttribute("font-family", ff);
                     tv.setAttribute("fill",        textSecondaryV);
@@ -1510,6 +1534,7 @@ export class BulletChartPro implements IVisual {
                 t.setAttribute("x",           String(colW / 2));
                 t.setAttribute("y",           String(baseline + fs * 1.1));
                 t.setAttribute("text-anchor", "middle");
+                // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 t.setAttribute("font-size",   String(fs));
                 t.setAttribute("font-family", ff);
                 t.setAttribute("fill",        textSecondaryV);
@@ -1530,6 +1555,7 @@ export class BulletChartPro implements IVisual {
                     t.setAttribute("x",           String(colW / 2));
                     t.setAttribute("y",           String(baseline + labH + vfs * (0.9 + k * 1.05)));
                     t.setAttribute("text-anchor", "middle");
+                    // tipografia: px (parseSettings ya pasó a px los pt del panel)
                     t.setAttribute("font-size",   String(vfs));
                     t.setAttribute("font-family", ff);
                     t.setAttribute("fill",        pos ? s.positiveColor : s.negativeColor);
@@ -1636,6 +1662,7 @@ export class BulletChartPro implements IVisual {
                 tt.setAttribute("x",           String(left ? px + 8 : px + panelW / 2));
                 tt.setAttribute("y",           String(py + titleH / 2 + s.trellisTitleSize * 0.36));
                 tt.setAttribute("text-anchor", left ? "start" : "middle");
+                // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 tt.setAttribute("font-size",   String(s.trellisTitleSize));
                 tt.setAttribute("font-family", s.fontFamily);
                 tt.setAttribute("font-weight", s.trellisTitleBold ? "600" : "400");
@@ -1831,6 +1858,7 @@ export class BulletChartPro implements IVisual {
             const t = this.mkEl("text");
             t.setAttribute("x",           String(x));
             t.setAttribute("y",           String(mid + fs * 0.38));
+            // tipografia: px (parseSettings ya pasó a px los pt del panel)
             t.setAttribute("font-size",   String(fs));
             t.setAttribute("font-family", ff);
             t.setAttribute("fill",        isHC ? fg : (s.legendColor || this.ink().dim));
@@ -1941,6 +1969,7 @@ export class BulletChartPro implements IVisual {
             t.setAttribute("x",           String(x));
             t.setAttribute("y",           String(yBase + 13));
             t.setAttribute("text-anchor", "middle");
+            // tipografia: px (parseSettings ya pasó a px los pt del panel)
             t.setAttribute("font-size",   String(this.axisFs()));
             t.setAttribute("font-family", ff);
             t.setAttribute("fill",        labelColor);
@@ -1954,6 +1983,7 @@ export class BulletChartPro implements IVisual {
             tt.setAttribute("x", String(labelW + chartW / 2));
             tt.setAttribute("y", String(yBase + 13 + this.axisFs() + 4));
             tt.setAttribute("text-anchor", "middle");
+            // tipografia: px (parseSettings ya pasó a px los pt del panel)
             tt.setAttribute("font-size", String(this.axisFs()));
             tt.setAttribute("font-family", ff);
             tt.setAttribute("font-weight", "600");
@@ -2032,6 +2062,7 @@ export class BulletChartPro implements IVisual {
             t.setAttribute("x",           String(xLeft - 5));
             t.setAttribute("y",           String(y + 3));
             t.setAttribute("text-anchor", "end");
+            // tipografia: px (parseSettings ya pasó a px los pt del panel)
             t.setAttribute("font-size",   String(this.axisFs()));
             t.setAttribute("font-family", ff);
             t.setAttribute("fill",        labelColor);
@@ -2047,6 +2078,7 @@ export class BulletChartPro implements IVisual {
             tt.setAttribute("x", "0"); tt.setAttribute("y", "0");
             tt.setAttribute("transform", `translate(${VERT_PAD_LR + fs * 0.85},${cy}) rotate(-90)`);
             tt.setAttribute("text-anchor", "middle");
+            // tipografia: px (parseSettings ya pasó a px los pt del panel)
             tt.setAttribute("font-size", String(fs));
             tt.setAttribute("font-family", ff);
             tt.setAttribute("font-weight", "600");
@@ -2079,6 +2111,7 @@ export class BulletChartPro implements IVisual {
         t.setAttribute("x",           String(bX + bW / 2));
         t.setAttribute("y",           String(bY + bH - 3));
         t.setAttribute("text-anchor", "middle");
+        // tipografia: px (parseSettings ya pasó a px los pt del panel)
         t.setAttribute("font-size",   String(this.fsMin(9)));
         t.setAttribute("font-family", this.settings.fontFamily);
         t.setAttribute("fill",        isHC ? fg : this.ink().dim);
@@ -2096,6 +2129,7 @@ export class BulletChartPro implements IVisual {
         t.setAttribute("x",           String(vpW - 4));
         t.setAttribute("y",           "11");
         t.setAttribute("text-anchor", "end");
+        // tipografia: px (parseSettings ya pasó a px los pt del panel)
         t.setAttribute("font-size",   String(this.fsMin(10)));
         t.setAttribute("font-family", this.settings.fontFamily);
         t.setAttribute("fill",        isHC ? fg : this.ink().dim);
@@ -2145,6 +2179,7 @@ export class BulletChartPro implements IVisual {
                 t.setAttribute("x",           String(right ? x - 4 : x + 4));
                 t.setAttribute("text-anchor", right ? "end" : "start");
                 t.setAttribute("y",           String(labelAbove ? chartTop - 5 : chartTop + fs + 2));
+                // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 t.setAttribute("font-size",   String(fs));
                 t.setAttribute("font-family", ff);
                 t.setAttribute("fill",        rl.color);
@@ -2189,6 +2224,7 @@ export class BulletChartPro implements IVisual {
                 const t = this.mkEl("text");
                 t.setAttribute("x",           String(xLeft + 2));
                 t.setAttribute("y",           String(y - 2));
+                // tipografia: px (parseSettings ya pasó a px los pt del panel)
                 t.setAttribute("font-size",   String(this.axisFs()));
                 t.setAttribute("font-family", ff);
                 t.setAttribute("fill",        rl.color);
@@ -2788,7 +2824,7 @@ export class BulletChartPro implements IVisual {
     // ── Format panel ─────────────────────────────────────────────────
 
     public getFormattingModel(): powerbi.visuals.FormattingModel {
-        const s = this.settings ?? getDefaultSettings();
+        const s = this.settingsPanel ?? this.settings ?? getDefaultSettings();
         // Un color fijo por categoría (una fila por nombre, sin repetir en small multiples).
         const cats: CategoryColor[] = [];
         const seen = new Set<string>();

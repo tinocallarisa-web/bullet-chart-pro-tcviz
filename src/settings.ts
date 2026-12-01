@@ -1,4 +1,5 @@
 "use strict";
+import { FONT_STACK, TEXT_DEFAULTS } from "./comun/tipografia";
 
 export interface BulletSettings {
     // ── General ──────────────────────────────────────────────────────
@@ -115,8 +116,8 @@ export function getDefaultSettings(): BulletSettings {
         showCategoryLabel:  true,
         showActualValue:    true,
         showTargetValue:    false,
-        fontSize:           11,
-        fontFamily:         "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
+        fontSize:           TEXT_DEFAULTS.dataLabel,   // pt (antes px)
+        fontFamily:         FONT_STACK,
         labelWidthPct:      22,
         rightPanelWidthPct: 34,
         rightPanelWidthSet: false,
@@ -134,8 +135,8 @@ export function getDefaultSettings(): BulletSettings {
 
         showLegend:         true,
         legendPosition:     "bottom",
-        legendFontSize:     10,
-        legendFontFamily:   "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
+        legendFontSize:     TEXT_DEFAULTS.legend,      // pt
+        legendFontFamily:   FONT_STACK,
         legendColor:        "#333333",
         template:           "clean",   // Report theme
         guide:              true,
@@ -158,7 +159,7 @@ export function getDefaultSettings(): BulletSettings {
         trellisTitleColor: "#333333",
         // Valores de la 1.5 como defecto, para que los informes guardados no cambien de aspecto.
         trellisGap:         10,
-        trellisTitleSize:   12,
+        trellisTitleSize:   TEXT_DEFAULTS.smTitle,     // pt
         trellisTitleBold:   true,
         trellisTitleAlign:  "center",
         trellisBorder:      true,
@@ -166,6 +167,6 @@ export function getDefaultSettings(): BulletSettings {
         hcMode:             "auto",
         focusColor:         "#1A73E8",
         focusWidth:         2,
-        minTextSize:        6,
+        minTextSize:        TEXT_DEFAULTS.minText,     // pt
     };
 }
