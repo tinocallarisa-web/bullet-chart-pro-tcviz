@@ -2213,9 +2213,14 @@ export class BulletChartPro implements IVisual {
         // derecha (Tino, 01-12-2026: "$25" y "20000" encima una de otra).
         const vis = lines.filter(rl => rl.show).map(rl => ({ rl, x: xOf(rl.value), w: this.medir(rl.label || this.formatValue(rl.value, formatStr), fs) }));
         const lado = new Map<object, "start" | "end">();
+        const desplazada = new Map<object, number>();   // x de una etiqueta corrida a la derecha de la otra
         if (vis.length === 2) {
             const [a, b] = vis[0].x <= vis[1].x ? vis : [vis[1], vis[0]];
-            if (a.x + 4 + a.w + 6 > b.x + 4 && a.x - 4 - a.w >= labelW) { lado.set(a.rl, "end"); lado.set(b.rl, "start"); }
+            if (a.x + 4 + a.w + 6 > b.x + 4) {
+                if (a.x - 4 - a.w >= labelW) { lado.set(a.rl, "end"); lado.set(b.rl, "start"); }
+                // Sin sitio a la izquierda (línea pegada al inicio): la segunda etiqueta, a continuación de la primera.
+                else { lado.set(a.rl, "start"); lado.set(b.rl, "start"); desplazada.set(b.rl, a.x + 4 + a.w + 8); }
+            }
         }
         lines.forEach(rl => {
             if (!rl.show) return;
@@ -2238,7 +2243,7 @@ export class BulletChartPro implements IVisual {
                 // Encima de las filas, en su franja (labelAbove); en small multiples, dentro del panel. Cerca del borde
                 // derecho la etiqueta se alinea a la izquierda de la línea para no salirse.
                 const right = lado.has(rl) ? lado.get(rl) === "end" : x > labelW + chartW * 0.75;
-                t.setAttribute("x",           String(right ? x - 4 : x + 4));
+                t.setAttribute("x",           String(desplazada.get(rl) ?? (right ? x - 4 : x + 4)));
                 t.setAttribute("text-anchor", right ? "end" : "start");
                 t.setAttribute("y",           String(labelAbove ? chartTop - 5 : chartTop + fs + 2));
                 // tipografia: px (parseSettings ya pasó a px los pt del panel)
