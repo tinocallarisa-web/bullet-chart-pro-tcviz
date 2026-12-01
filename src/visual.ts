@@ -60,7 +60,7 @@ interface TrellisPanel { title: string; data: BulletDataPoint[]; }
 
 const TARGET_W        = 3;
 const TARGET_H_RATIO  = 0.80;
-const FORECAST_SIZE   = 5;
+// (FORECAST_SIZE fijo retirado en 1.6.1: ver forecastHalf)
 const CHART_PAD_R     = 8;
 /** Margen de la escala en horizontal sobre el máximo: lo justo para las marcas de objetivo y previsión. Antes 10 %:
  *  la barra más larga dejaba un hueco grande antes de las cifras (Tino, 01-12-2026). En vertical sigue el 10 %: las
@@ -1186,9 +1186,12 @@ export class BulletChartPro implements IVisual {
         if (d.forecast != null) {
             const fx = xOf(d.forecast);
             const fy = barY - 2;
+            // Del tamaño del ▲▼ de la variación (mismo cuerpo de letra), no fijo: con texto pequeño el marcador abultaba
+            // el doble que el resto (Tino, 01-12-2026).
+            const fw = this.forecastHalf(), fh = fw * 1.5;
             const tri = this.mkEl("polygon");
             tri.setAttribute("points",
-                `${fx},${fy} ${fx-FORECAST_SIZE},${fy-FORECAST_SIZE*1.5} ${fx+FORECAST_SIZE},${fy-FORECAST_SIZE*1.5}`);
+                `${fx},${fy} ${fx-fw},${fy-fh} ${fx+fw},${fy-fh}`);
             tri.setAttribute("fill",    s.forecastColor);
             tri.setAttribute("data-o", "forecast"); tri.classList.add("bc-hit");
             tri.setAttribute("opacity", "0.85");
@@ -1562,7 +1565,7 @@ export class BulletChartPro implements IVisual {
 
             if (d.forecast != null) {
                 const fy = yOf(d.forecast);
-                const fc = barXOff + barW / 2; const sz = FORECAST_SIZE;
+                const fc = barXOff + barW / 2; const sz = this.forecastHalf() * 1.2;
                 const dia = this.mkEl("polygon");
                 dia.setAttribute("points",`${fc},${fy-sz} ${fc+sz},${fy} ${fc},${fy+sz} ${fc-sz},${fy}`);
                 dia.setAttribute("fill",s.forecastColor); dia.setAttribute("opacity","0.85");
@@ -1755,6 +1758,11 @@ export class BulletChartPro implements IVisual {
 
     // Estimate the pixel width needed for the right panel (values + variance text).
     // Uses the same formula as renderHRow so the column fits without manual tuning.
+    /** Media anchura del marcador de previsión: la del ▲ de la variación (~0,8 del cuerpo de letra de ancho). */
+    private forecastHalf(): number {
+        return Math.max(2.5, Math.min(8, (this.settings?.fontSize ?? 12) * 0.4));   // crece con la letra hasta 8
+    }
+
     /** Ancho real de un texto (canvas fuera del DOM), con la fuente y el peso con que se dibuja. */
     private lienzo: CanvasRenderingContext2D | null = null;
     private medir(texto: string, fs: number, peso = "400", familia?: string): number {
@@ -1893,7 +1901,7 @@ export class BulletChartPro implements IVisual {
         // Forecast — el mismo símbolo que en el gráfico: triángulo en horizontal, rombo en vertical (1.6: antes siempre rombo)
         const vertical = s.orientation === "vertical" && (this.isPro || this.proPreview);
         if (hasForecast) items.push({ label: this.names.forecast, draw: (x) => {
-            const cx = x + 7; const sz = 5;
+            const cx = x + 7; const sz = Math.max(3, Math.min(7, s.legendFontSize * 0.33));
             const poly = this.mkEl("polygon");
             poly.setAttribute("points", vertical
                 ? `${cx},${mid-sz} ${cx+sz},${mid} ${cx},${mid+sz} ${cx-sz},${mid}`

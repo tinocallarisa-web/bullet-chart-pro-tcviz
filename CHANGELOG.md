@@ -30,6 +30,8 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
   wide gap before the values; it now leaves 3 %, just room for the target and forecast markers (vertical keeps 10 %,
   the values sit above the bars). The values column is sized from the real text width instead of an estimate per
   letter, so there is no spare room after the variance.
+- **The forecast marker follows the text size**, the same size as the ▲▼ of the variance (it was a fixed 10 px and
+  looked twice as big with small text); also in the legend and the vertical diamond.
 - **Two reference line labels close together overlapped.** The left one now goes to the left of its line.
 
 ### Changed
