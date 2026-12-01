@@ -743,6 +743,13 @@
               }
             }
           }
+        },
+        "refLine2Width": {
+          "displayName": "Line 2 – Width",
+          "displayNameKey": "Visual_ReferenceLines_RefLine2Width",
+          "type": {
+            "numeric": true
+          }
         }
       }
     },
@@ -755,13 +762,6 @@
           "displayNameKey": "Visual_Trellis_Enabled",
           "type": {
             "bool": true
-          }
-        },
-        "refLine2Width": {
-          "displayName": "Line 2 – Width",
-          "displayNameKey": "Visual_ReferenceLines_RefLine2Width",
-          "type": {
-            "numeric": true
           }
         },
         "columns": {
