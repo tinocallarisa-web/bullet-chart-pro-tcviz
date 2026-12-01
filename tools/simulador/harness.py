@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Simulador Playwright de Bullet Chart Pro 1.6: estilos de la colección, Accesibilidad, fx, orden, alto de filas, eje,
+"""Simulador Playwright de Bullet Chart Pro 1.6 (1.6.1: Report theme toma el primer color del tema, #118DFF en el host simulado): estilos de la colección, Accesibilidad, fx, orden, alto de filas, eje,
 líneas de referencia, small multiples y marca de agua común.
 
 Carga el bundle de una build de prueba con un host simulado y un dataView categorical sintético (Begudes Nord, empresa
@@ -148,7 +148,7 @@ async def main():
             await ficha(b); await b.close(); print(f"{len(FALLOS)} fallos"); return
 
         print("Estilos de la colección")
-        TOK = {"clean": (None, "#2196F3"), "boardroom": ("#16263D", "#C9A45C"), "ledger": ("#FBF8EF", "#7A1F1F"),
+        TOK = {"clean": (None, "#118DFF"), "boardroom": ("#16263D", "#C9A45C"), "ledger": ("#FBF8EF", "#7A1F1F"),
                "editorial": ("#FFFFFF", "#D7263D"), "signal": ("#FFFFFF", "#1F7A4D"), "aurora": ("#10395E", "#7CE7D0"), "terrace": ("#FBF5EC", "#B5532A")}
         def rgb(h):
             n = int(h[1:], 16); return f"rgb({(n >> 16) & 255}, {(n >> 8) & 255}, {n & 255})"
@@ -158,7 +158,7 @@ async def main():
             ok = lk["fill"] == fill and ((bg is None and lk["bg"] in ("", "transparent")) or (bg and (rgb(bg) in lk["bg"] or "gradient" in lk["bg"])))
             check(f"estilo {st}: fondo y barra con los tokens", ok, str(lk))
             await pg.close()
-        for old, exp in (("ibcs", "#1F7A4D"), ("contrast", "#C9A45C"), ("soft", "#2196F3"), ("minimal", "#2196F3")):
+        for old, exp in (("ibcs", "#1F7A4D"), ("contrast", "#C9A45C"), ("soft", "#118DFF"), ("minimal", "#118DFF")):
             pg = await page(b, "sim_pro", dv({"style": {"template": old}}), name=f"20_antigua_{old}")
             lk = await pg.evaluate(LOOK)
             check(f"plantilla 1.5 '{old}' → su estilo nuevo", lk["fill"] == exp and (old != "minimal" or lk["axis"] == 0), str(lk))
@@ -178,7 +178,7 @@ async def main():
         pg = await page(b, "sim_pro", dv(rule={"Girona": {"actualColor": {"solid": {"color": "#C00000"}}, "targetColor": {"solid": {"color": "#00A000"}}}}), name="30_fx_regla")
         fills = await pg.evaluate("""() => Array.from(document.querySelectorAll('g[role=listitem]')).map(g => g.getAttribute('aria-label').split(',')[0] + '=' +
             g.querySelector('rect[data-o=actual]').getAttribute('fill') + '/' + g.querySelector('rect[data-o=target]').getAttribute('fill'))""")
-        check("fx por regla en barra y objetivo", "Girona=#C00000/#00A000" in fills and any(f.startswith("Barcelona=#2196F3") for f in fills), str(fills))
+        check("fx por regla en barra y objetivo", "Girona=#C00000/#00A000" in fills and any(f.startswith("Barcelona=#118DFF") for f in fills), str(fills))
         fm = await pg.evaluate("""() => { const m = __v.getFormattingModel(); const col = m.cards.find(c => c.uid.startsWith('colors')).groups[0].slices;
             const d = s => s.control.properties.descriptor;
             return col.slice(0, 2).map(s => ({ p: d(s).propertyName, k: d(s).instanceKind, sel: JSON.stringify(d(s).selector), alt: 'altConstantValueSelector' in d(s) ? d(s).altConstantValueSelector : 'falta' })); }""")

@@ -13,6 +13,12 @@ Versioning follows `MAJOR.MINOR.PATCH.BUILD`.
   the plan `bullet-chart-pro`, so a buyer stayed on the free tier. Both plans now unlock Pro.
 
 ### Changed
+- **Report theme takes the colours of your report theme.** The bar is the theme's first data colour, the target
+  the text colour, the forecast its second colour, the variance its good and bad colours, and the bands go from the
+  background towards the secondary text. Before, Report theme kept a fixed blue bar and black target. Colours you set
+  yourself still win.
+- **Text shrinks with the visual.** Below about 760 × 440 every text (labels, values, legend, small multiple titles)
+  scales down with the visual, to 60 % at most and never below *Minimum text size*. Above that size nothing changes.
 - **Text sizes are in points, like the native visuals.** Labels, legend, small multiple titles and *Minimum text size*
   are read in pt (they were px), so the same number gives the same size as in any other visual of the report.
   Defaults: 9 pt for labels and legend, 10 pt for small multiple titles, 7 pt minimum. A size you set by hand looks a

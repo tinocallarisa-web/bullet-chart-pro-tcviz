@@ -442,7 +442,8 @@ export class BulletChartPro implements IVisual {
         const legacy = LEGACY_TEMPLATES[String(raw)];
         const ibcsOn = (obj as any)?.general?.ibcsMode === true;
         const tplName = legacy ? legacy.style : (TEMPLATES[String(raw)] ? String(raw) : (ibcsOn && raw == null ? "signal" : "clean"));
-        const base = TEMPLATES[tplName] ?? {};
+        // Report theme ("clean"): los colores del tema del informe, como en el resto de la colección (antes, azul fijo).
+        const base = tplName === "clean" ? this.plantillaTema() : (TEMPLATES[tplName] ?? {});
         const keep = legacy?.keep ?? {};
         const tv   = (g: string, p: string): any => keep[g]?.[p] ?? base[g]?.[p];
         const col  = (g: string, p: string, def: string)  => { const v = obj?.[g]?.[p]; return (v && typeof v === "object" && "solid" in v) ? (v as any).solid.color ?? def : (tv(g, p) ?? def); };
@@ -541,10 +542,11 @@ export class BulletChartPro implements IVisual {
         // Tamaños del panel en pt, como los nativos (norma de la cartera, 27-11-2026). El panel lee esta copia en pt;
         // el dibujo, todo en px desde aquí, sin tocar cada sitio que mide o pinta texto.
         this.settingsPanel = { ...s };
-        s.fontSize         = ptToPx(s.fontSize);
-        s.legendFontSize   = ptToPx(s.legendFontSize);
-        s.trellisTitleSize = ptToPx(s.trellisTitleSize);
+        const k = this.escalaTexto;
         s.minTextSize      = ptToPx(s.minTextSize);
+        s.fontSize         = Math.max(s.minTextSize, ptToPx(s.fontSize) * k);
+        s.legendFontSize   = Math.max(s.minTextSize, ptToPx(s.legendFontSize) * k);
+        s.trellisTitleSize = Math.max(s.minTextSize, ptToPx(s.trellisTitleSize) * k);
         s.fontFamily       = fontStack(s.fontFamily);
         s.legendFontFamily = fontStack(s.legendFontFamily);
         return s;
@@ -552,6 +554,27 @@ export class BulletChartPro implements IVisual {
 
     /** Ajustes tal como los ve el panel (tamaños en pt). */
     private settingsPanel: BulletSettings | null = null;
+    /** Factor del texto según el tamaño del visual (0,6–1). */
+    private escalaTexto = 1;
+
+    /**
+     * Colores de Report theme: la serie principal es el primer color del tema, el objetivo la tinta del texto, la
+     * previsión el segundo color, la desviación los colores de bueno/malo del tema y las bandas salen del fondo hacia
+     * el texto secundario. Solo rellena lo que el autor no ha fijado (como cualquier estilo).
+     */
+    private plantillaTema(): Record<string, Record<string, any>> {
+        const pal: any = this.host?.colorPalette;
+        const ok = (c?: string) => typeof c === "string" && /^#[0-9a-fA-F]{6}$/.test(c) ? c : undefined;
+        const color = (clave: string, def: string) => { try { return ok(pal?.getColor?.(clave)?.value) ?? def; } catch (_) { return def; } };
+        const bg   = ok(pal?.background?.value) ?? "#FFFFFF";
+        const text = ok(pal?.foreground?.value) ?? "#252423";
+        const axis = ok(pal?.foregroundNeutralSecondary?.value) ?? "#605E5C";
+        return { colors: {
+            actualColor: color("bc-actual", "#118DFF"), targetColor: text, target2Color: axis,
+            forecastColor: color("bc-forecast", "#12239E"),
+            positiveColor: ok(pal?.positive?.value) ?? "#1AAB40", negativeColor: ok(pal?.negative?.value) ?? "#D64554",
+            band1Color: mix(bg, axis, 0.14), band2Color: mix(bg, axis, 0.26), band3Color: mix(bg, axis, 0.40) } };
+    }
 
     /**
      * Alto contraste (1.6): el de Windows (siempre) o forzado desde la tarjeta Accesibilidad ("On"). Forzado sin el tema
@@ -806,6 +829,9 @@ export class BulletChartPro implements IVisual {
         this.wells = { target: has("target"), target2: has("target2"), bands: has("band1Limit") || has("band2Limit") || has("bandMax"),
             trellis: has("trellisBy"), forecast: has("forecast") };
 
+        // Texto que encoge con el visual (norma de la cartera, receta de Waterfall 1.3): por debajo de ~760×440 todo el
+        // texto baja en proporción, hasta el 60 %, nunca bajo el mínimo de Accesibilidad.
+        this.escalaTexto = vp && vp.width > 0 && vp.height > 0 ? Math.min(1, Math.max(0.6, Math.min(vp.width / 760, vp.height / 440))) : 1;
         this.settings = this.parseSettings(dv);
         const s = this.settings;
         const vcols = dv.categorical?.values ?? [];
