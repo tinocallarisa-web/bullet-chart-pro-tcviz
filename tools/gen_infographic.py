@@ -167,7 +167,7 @@ una(1, "Which zones are behind budget?", "Seven zones sorted by variance %, with
      "The triangle is where each zone is forecast to close the year: Lleida stays below its budget, Girona gets close.",
      "Sorting, the axis title and reference lines are free; the forecast marker is Pro."])
 w = lambda px: f"{px * 0.82:.0f}px"   # las tres a la misma escala: 0,82 px de imagen por px del visual
-h3 = pagina("Screenshot_2", cabecera("Readable at any size", "The same visual and settings in a large, medium and small slot, at the same scale: the rows share the height and the values keep what fits.") + f"""
+h3 = pagina("Screenshot_2", cabecera("Readable at any size", "The same visual and settings in a large, medium and small slot: the rows share the height and the text shrinks with the visual, never below the minimum text size.") + f"""
 <div class="tres"><div class="card l"><b>Large · 900 × 520</b><img src="{cap('61_size_l')}" style="width:{w(900)}"></div>
 <div class="card"><b>Medium · 520 × 330</b><img src="{cap('61_size_m')}" style="width:{w(520)}"></div>
 <div class="card"><b>Small · 300 × 170</b><img src="{cap('61_size_s')}" style="width:{w(300)}"></div></div>""" + PIE, UNA)
