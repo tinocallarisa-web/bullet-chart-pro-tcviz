@@ -1768,6 +1768,7 @@ export class BulletChartPro implements IVisual {
     private medir(texto: string, fs: number, peso = "400", familia?: string): number {
         if (!this.lienzo) this.lienzo = document.createElement("canvas").getContext("2d");
         if (!this.lienzo) return texto.length * fs * 0.62;
+        // tipografia: px (fs llega en px: los tamaños ya pasados a px en parseSettings)
         this.lienzo.font = `${peso} ${fs}px ${familia ?? this.settings?.fontFamily ?? "sans-serif"}`;
         return this.lienzo.measureText(texto).width;
     }
